@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaditya Dakhore — The Cobalt Constructivist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES — COLOR SYSTEM
+    ============================================= */
+    :root {
+      --canvas:       #faf9f6;
+      --ink:          #0a0a0a;
+      --grid:         #e5e2db;
+      --cobalt:       #1d4ed8;
+      --cobalt-light: #3b66f0;
+      --cobalt-dim:   rgba(29, 78, 216, 0.08);
+      --orange:       #f95738;
+      --muted:        #6b6560;
+      --white:        #ffffff;
+
+      --font-headline: 'Anton', sans-serif;
+      --font-body:     'Space Grotesk', sans-serif;
+      --font-mono:     'JetBrains Mono', monospace;
+
+      --blueprint-grid:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      --blueprint-size: 32px 32px;
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img, svg { display: block; max-width: 100%; }
+
+    ::selection {
+      background: var(--cobalt);
+      color: var(--white);
+    }
+
+    /* =============================================
+       LOADING SCREEN
+    ============================================= */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--canvas);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #loader.hidden {
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease 0.1s;
+    }
+
+    .loader-grid-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .loader-line {
+      stroke: var(--grid);
+      stroke-width: 1;
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000;
+      animation: draw-line 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .loader-line:nth-child(1)  { animation-delay: 0.0s; }
+    .loader-line:nth-child(2)  { animation-delay: 0.05s; }
+    .loader-line:nth-child(3)  { animation-delay: 0.1s; }
+    .loader-line:nth-child(4)  { animation-delay: 0.15s; }
+    .loader-line:nth-child(5)  { animation-delay: 0.2s; }
+    .loader-line:nth-child(6)  { animation-delay: 0.25s; }
+    .loader-line:nth-child(7)  { animation-delay: 0.3s; }
+    .loader-line:nth-child(8)  { animation-delay: 0.35s; }
+    .loader-line:nth-child(9)  { animation-delay: 0.4s; }
+    .loader-line:nth-child(10) { animation-delay: 0.45s; }
+    .loader-line:nth-child(11) { animation-delay: 0.1s; }
+    .loader-line:nth-child(12) { animation-delay: 0.15s; }
+    .loader-line:nth-child(13) { animation-delay: 0.2s; }
+    .loader-line:nth-child(14) { animation-delay: 0.25s; }
+    .loader-line:nth-child(15) { animation-delay: 0.3s; }
+
+    @keyframes draw-line {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .loader-cobalt-line {
+      stroke: var(--cobalt);
+      stroke-width: 2;
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000;
+      animation: draw-line 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
+    }
+
+    .loader-name {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .loader-name-text {
+      font-family: var(--font-headline);
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      clip-path: inset(0 100% 0 0);
+      animation: reveal-name 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.9s forwards;
+    }
+
+    .loader-sub {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--cobalt);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+      opacity: 0;
+      animation: fade-in 0.4s ease 1.4s forwards;
+    }
+
+    @keyframes reveal-name {
+      to { clip-path: inset(0 0% 0 0); }
+    }
+
+    @keyframes fade-in {
+      to { opacity: 1; }
+    }
+
+    /* =============================================
+       NAVIGATION
+    ============================================= */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--grid);
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-monogram {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .nav-monogram span {
+      color: var(--cobalt);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+    }
+
+    .nav-links li a {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      font-variant: small-caps;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: lowercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0.75rem;
+      right: 0.75rem;
+      height: 2px;
+      background: var(--cobalt);
+      transform: scaleX(0);
+      transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      color: var(--ink);
+    }
+
+    .nav-links li a:hover::after,
+    .nav-links li a.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-coord {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--cobalt);
+      opacity: 0.7;
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--ink);
+      transition: all 0.3s;
+    }
+
+    /* =============================================
+       SECTION BASE
+    ============================================= */
+    section {
+      position: relative;
+    }
+
+    .section-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: var(--cobalt);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--cobalt);
+    }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 64px;
+      background-image: var(--blueprint-grid);
+      background-size: var(--blueprint-size);
+    }
+
+    .hero-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-left {}
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      color: var(--cobalt);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name {
+      font-family: var(--font-headline);
+      font-size: clamp(4rem, 10vw, 10rem);
+      line-height: 0.9;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name .accent-o {
+      color: var(--orange);
+    }
+
+    .hero-descriptor {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-descriptor strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 2rem;
+      background: var(--cobalt);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .hero-cta:hover {
+      background: var(--cobalt-light);
+      transform: translateY(-2px);
+    }
+
+    .hero-cta-arrow {
+      font-size: 1rem;
+    }
+
+    /* Blueprint spec block */
+    .hero-right {}
+
+    .spec-block {
+      border: 1px solid var(--grid);
+      background: var(--white);
+      padding: 2rem;
+      min-width: 280px;
+      position: relative;
+    }
+
+    .spec-block::before {
+      content: 'TECHNICAL DATA SHEET';
+      position: absolute;
+      top: -0.6rem;
+      left: 1.5rem;
+      background: var(--white);
+      padding: 0 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    .spec-block::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--cobalt);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--grid);
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+
+    .spec-val {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .spec-val.orange { color: var(--orange); }
+    .spec-val.cobalt { color: var(--cobalt); }
+
+    .spec-status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      margin-right: 4px;
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* =============================================
+       ABOUT SECTION
+    ============================================= */
+    #about {
+      background-image: var(--blueprint-grid);
+      background-size: var(--blueprint-size);
+      border-top: 1px solid var(--grid);
+      border-bottom: 1px solid var(--grid);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-bio h2 {
+      font-family: var(--font-headline);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.01em;
+    }
+
+    .about-bio p {
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .about-bio p strong {
+      color: var(--ink);
+    }
+
+    /* Path diagram */
+    .path-diagram {
+      background: var(--white);
+      border: 1px solid var(--grid);
+      padding: 2rem;
+      position: relative;
+    }
+
+    .path-diagram-title {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--grid);
+      padding-bottom: 1rem;
+    }
+
+    .path-node {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding: 1rem 0;
+      position: relative;
+    }
+
+    .path-node:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 100%;
+      width: 1px;
+      height: 1rem;
+      background: var(--grid);
+    }
+
+    .path-node-dot {
+      width: 32px;
+      height: 32px;
+      border: 2px solid var(--grid);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .path-node.done .path-node-dot {
+      border-color: var(--muted);
+      background: var(--muted);
+      color: var(--white);
+    }
+
+    .path-node.active .path-node-dot {
+      border-color: var(--cobalt);
+      background: var(--cobalt);
+      color: var(--white);
+    }
+
+    .path-node.future .path-node-dot {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .path-node-info {}
+
+    .path-node-title {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .path-node.active .path-node-title { color: var(--cobalt); }
+    .path-node.future .path-node-title { color: var(--orange); }
+
+    .path-node-sub {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .path-node-badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--cobalt-dim);
+      color: var(--cobalt);
+      margin-top: 0.4rem;
+    }
+
+    .path-node.done .path-node-badge {
+      background: rgba(107, 101, 96, 0.08);
+      color: var(--muted);
+    }
+
+    /* =============================================
+       PROJECTS SECTION — HORIZONTAL SCROLL
+    ============================================= */
+    #projects-wrapper {
+      position: relative;
+    }
+
+    .projects-header {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4rem 2rem 2rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .projects-header h2 {
+      font-family: var(--font-headline);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      letter-spacing: 0.01em;
+    }
+
+    .projects-counter {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .projects-counter span {
+      color: var(--cobalt);
+      font-weight: 600;
+    }
+
+    /* Sticky scroll container */
+    .projects-sticky-section {
+      position: sticky;
+      top: 64px;
+      height: calc(100vh - 64px);
+      overflow: hidden;
+      border-top: 1px solid var(--grid);
+    }
+
+    .projects-track-wrap {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    .projects-track {
+      display: flex;
+      gap: 2rem;
+      will-change: transform;
+      transition: transform 0.05s linear;
+    }
+
+    .project-card {
+      width: 380px;
+      flex-shrink: 0;
+      background: var(--white);
+      border: 1px solid var(--grid);
+      padding: 2rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .project-card:nth-child(odd)::before  { background: var(--cobalt); }
+    .project-card:nth-child(even)::before { background: var(--orange); }
+
+    .project-card:hover {
+      box-shadow: 0 8px 32px rgba(29, 78, 216, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .project-id {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+    }
+
+    .project-name {
+      font-family: var(--font-headline);
+      font-size: 2.25rem;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-desc {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--muted);
+      flex: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-tag {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      background: var(--cobalt-dim);
+      color: var(--cobalt);
+      border: 1px solid rgba(29, 78, 216, 0.15);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--cobalt);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--cobalt);
+      padding-bottom: 2px;
+      width: fit-content;
+      transition: color 0.2s;
+    }
+
+    .project-link:hover { color: var(--cobalt-light); }
+
+    /* Progress indicator */
+    .projects-progress-bar {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .progress-pip {
+      width: 24px;
+      height: 3px;
+      background: var(--grid);
+      transition: background 0.3s, width 0.3s;
+    }
+
+    .progress-pip.active {
+      background: var(--cobalt);
+      width: 40px;
+    }
+
+    /* scroll spacer: gives height for scroll tracking */
+    .projects-scroll-spacer {
+      /* Height set by JS */
+    }
+
+    /* =============================================
+       LAB / HTB SECTION
+    ============================================= */
+    #lab {
+      border-top: 1px solid var(--grid);
+      background: var(--white);
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .lab-left h2 {
+      font-family: var(--font-headline);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      margin-bottom: 2rem;
+    }
+
+    .spec-sheet {
+      border: 1px solid var(--grid);
+    }
+
+    .spec-sheet-header {
+      background: var(--ink);
+      color: var(--white);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .spec-sheet-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .spec-sheet-id {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .spec-sheet-body {
+      padding: 1.5rem;
+    }
+
+    .lab-cert {
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--grid);
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .lab-cert:hover {
+      border-color: var(--cobalt);
+    }
+
+    .lab-cert-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--cobalt-dim);
+      border: 2px solid rgba(29,78,216,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--cobalt);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .lab-cert-info {}
+
+    .lab-cert-name {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .lab-cert-sub {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Progress bar */
+    .progress-report {
+      background: var(--canvas);
+      border: 1px solid var(--grid);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .progress-report-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .progress-report-title {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-bar-wrap {
+      height: 8px;
+      background: var(--grid);
+      position: relative;
+      margin: 0.75rem 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--cobalt);
+      position: relative;
+      width: 42%;
+    }
+
+    .progress-bar-fill::after {
+      content: '';
+      position: absolute;
+      right: -1px;
+      top: -4px;
+      bottom: -4px;
+      width: 3px;
+      background: var(--cobalt-light);
+    }
+
+    .progress-bar-pct {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--cobalt);
+      font-weight: 600;
+    }
+
+    .lab-modules {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .lab-module {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--grid);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .lab-module:last-child { border-bottom: none; }
+
+    .lab-module-status {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .lab-module-status.done     { background: #22c55e; }
+    .lab-module-status.progress { background: var(--cobalt); }
+    .lab-module-status.pending  { background: var(--grid); border: 1px solid var(--muted); }
+
+    /* =============================================
+       SKILLS SECTION
+    ============================================= */
+    #skills {
+      border-top: 1px solid var(--grid);
+      background-image: var(--blueprint-grid);
+      background-size: var(--blueprint-size);
+    }
+
+    .skills-heading {
+      font-family: var(--font-headline);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      margin-bottom: 3rem;
+    }
+
+    .skills-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2px;
+      background: var(--grid);
+      border: 1px solid var(--grid);
+    }
+
+    .skills-category {
+      background: var(--white);
+      padding: 2rem;
+    }
+
+    .skills-cat-label {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--cobalt);
+    }
+
+    .skills-list {
+      list-style: none;
+    }
+
+    .skills-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0;
+      font-size: 0.9rem;
+      color: var(--ink);
+      border-bottom: 1px solid var(--grid);
+    }
+
+    .skills-list li:last-child { border-bottom: none; }
+
+    .skill-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--cobalt);
+      flex-shrink: 0;
+    }
+
+    .skill-dot.orange { background: var(--orange); }
+    .skill-dot.muted  { background: var(--muted); }
+
+    /* =============================================
+       CONTACT SECTION
+    ============================================= */
+    #contact {
+      border-top: 1px solid var(--grid);
+      background: var(--canvas);
+    }
+
+    .contact-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .contact-label-top {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: var(--cobalt);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .contact-label-top::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--cobalt);
+    }
+
+    .contact-heading {
+      font-family: var(--font-headline);
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 0.95;
+      margin-bottom: 3rem;
+    }
+
+    .contact-heading .line-orange { color: var(--orange); }
+
+    .contact-form-like {
+      display: grid;
+      gap: 0;
+      border: 1px solid var(--grid);
+      background: var(--white);
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      border-bottom: 1px solid var(--grid);
+    }
+
+    .contact-row:last-child { border-bottom: none; }
+
+    .contact-field-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding: 1.25rem 1.5rem;
+      border-right: 1px solid var(--grid);
+      display: flex;
+      align-items: center;
+      background: rgba(0,0,0,0.015);
+    }
+
+    .contact-field-value {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .contact-link {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--cobalt);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+    }
+
+    .contact-link:hover {
+      color: var(--cobalt-light);
+      text-decoration: underline;
+    }
+
+    .contact-link.email {
+      font-size: clamp(0.875rem, 2.5vw, 1.25rem);
+      font-weight: 600;
+    }
+
+    .contact-coords {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 2rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      border-top: 1px solid var(--grid);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: var(--white);
+    }
+
+    .footer-text {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .footer-cobalt { color: var(--cobalt); }
+
+    /* =============================================
+       SCROLL ANIMATIONS
+    ============================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* =============================================
+       MOBILE NAV
+    ============================================= */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--grid);
+      z-index: 99;
+      flex-direction: column;
+      padding: 1rem;
+    }
+
+    .mobile-nav.open { display: flex; }
+
+    .mobile-nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 1px solid var(--grid);
+    }
+
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 1024px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .lab-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .section-inner { padding: 4rem 1.5rem; }
+
+      .project-card { width: 300px; }
+
+      .contact-row {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-field-label {
+        border-right: none;
+        border-bottom: 1px solid var(--grid);
+        padding: 0.75rem 1.25rem;
+      }
+
+      .contact-field-value {
+        padding: 0.75rem 1.25rem;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .projects-header { padding: 3rem 1.5rem 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-name { font-size: 3.5rem; }
+      .project-card { width: 280px; }
+    }
+
+    /* =============================================
+       REDUCED MOTION
+    ============================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      #loader { display: none; }
+      .reveal { opacity: 1; transform: none; }
+      .projects-track { transform: none !important; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- =============================================
+       LOADING SCREEN
+  ============================================= -->
+  <div id="loader" role="status" aria-label="Loading">
+    <svg class="loader-grid-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Horizontal lines -->
+      <line class="loader-line" x1="0" y1="12.5%" x2="100%" y2="12.5%" />
+      <line class="loader-line" x1="0" y1="25%"   x2="100%" y2="25%"   />
+      <line class="loader-line" x1="0" y1="37.5%" x2="100%" y2="37.5%" />
+      <line class="loader-line" x1="0" y1="50%"   x2="100%" y2="50%"   />
+      <line class="loader-line" x1="0" y1="62.5%" x2="100%" y2="62.5%" />
+      <line class="loader-line" x1="0" y1="75%"   x2="100%" y2="75%"   />
+      <line class="loader-line" x1="0" y1="87.5%" x2="100%" y2="87.5%" />
+      <!-- Vertical lines -->
+      <line class="loader-line" x1="14.28%"  y1="0" x2="14.28%"  y2="100%" />
+      <line class="loader-line" x1="28.57%"  y1="0" x2="28.57%"  y2="100%" />
+      <line class="loader-line" x1="42.85%"  y1="0" x2="42.85%"  y2="100%" />
+      <line class="loader-line" x1="57.14%"  y1="0" x2="57.14%"  y2="100%" />
+      <line class="loader-line" x1="71.42%"  y1="0" x2="71.42%"  y2="100%" />
+      <line class="loader-line" x1="85.71%"  y1="0" x2="85.71%"  y2="100%" />
+      <!-- Cobalt accent line -->
+      <line class="loader-cobalt-line" x1="0" y1="50%" x2="100%" y2="50%" />
+    </svg>
+    <div class="loader-name">
+      <div class="loader-name-text">AADITYA DAKHORE</div>
+      <div class="loader-sub">[ PORTFOLIO · v1.0.0 ]</div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       NAVIGATION
+  ============================================= -->
+  <nav id="main-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-monogram" aria-label="Home">A<span>D</span></a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#about">   <span class="nav-coord">[01]</span> About    </a></li>
+        <li><a href="#projects-wrapper"><span class="nav-coord">[02]</span> Projects </a></li>
+        <li><a href="#lab">    <span class="nav-coord">[03]</span> Lab      </a></li>
+        <li><a href="#skills"> <span class="nav-coord">[04]</span> Skills   </a></li>
+        <li><a href="#contact"><span class="nav-coord">[05]</span> Contact  </a></li>
+      </ul>
+
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile nav -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <a href="#about"             onclick="closeMobileNav()"><span class="nav-coord">[01]</span> About    </a>
+    <a href="#projects-wrapper"  onclick="closeMobileNav()"><span class="nav-coord">[02]</span> Projects </a>
+    <a href="#lab"               onclick="closeMobileNav()"><span class="nav-coord">[03]</span> Lab      </a>
+    <a href="#skills"            onclick="closeMobileNav()"><span class="nav-coord">[04]</span> Skills   </a>
+    <a href="#contact"           onclick="closeMobileNav()"><span class="nav-coord">[05]</span> Contact  </a>
+  </div>
+
+  <!-- =============================================
+       HERO SECTION
+  ============================================= -->
+  <section id="hero" aria-label="Hero">
+    <div class="hero-inner">
+
+      <div class="hero-left">
+        <div class="hero-eyebrow">[ PORTFOLIO · 2025 ]</div>
+        <h1 class="hero-name">AADITYA<br>DAKH<span class="accent-o">O</span>RE</h1>
+        <p class="hero-descriptor">
+          <strong>B.Tech CSE</strong> · Security Learner · Builder
+        </p>
+        <a href="#projects-wrapper" class="hero-cta">
+          View Projects <span class="hero-cta-arrow">→</span>
+        </a>
+      </div>
+
+      <div class="hero-right">
+        <div class="spec-block">
+          <div class="spec-row">
+            <span class="spec-key">Location</span>
+            <span class="spec-val">Maharashtra, IN</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Status</span>
+            <span class="spec-val cobalt"><span class="spec-status-dot"></span>Studying</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Degree</span>
+            <span class="spec-val">B.Tech CSE</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">University</span>
+            <span class="spec-val">TMU · 2024–2027</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">CGPA</span>
+            <span class="spec-val">7.2 / 10.0</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Focus</span>
+            <span class="spec-val">Security + Engineering</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Available</span>
+            <span class="spec-val orange">YES →</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =============================================
+       ABOUT SECTION
+  ============================================= -->
+  <section id="about" aria-label="About">
+    <div class="section-inner">
+      <div class="section-label">About</div>
+
+      <div class="about-grid">
+
+        <div class="about-bio reveal">
+          <h2>ENGINEER<br>& BUILDER</h2>
+          <p>
+            I'm Aaditya — a <strong>Computer Science student</strong> from Maharashtra, India, 
+            building things that matter. Started with a Diploma in Computer Engineering 
+            (Distinction, 2021–2024), now pursuing B.Tech CSE at Teerthankar Mahaveer University.
+          </p>
+          <p>
+            My path runs through <strong>systems programming, security research, and product 
+            engineering</strong>. I work on real software — from desktop mascot daemons and 
+            gamified Android apps to barcode-scanning ingredient analyzers and odds-tracking bots.
+          </p>
+          <p>
+            Currently deep in the HTB Junior Cybersecurity Analyst path and Linux fundamentals. 
+            Chess runner-up. Table tennis winner. I learn by building.
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-2">
+          <div class="path-diagram">
+            <div class="path-diagram-title">EDUCATION &amp; CAREER PATH · REF: AD-PATH-01</div>
+
+            <div class="path-node done">
+              <div class="path-node-dot">✓</div>
+              <div class="path-node-info">
+                <div class="path-node-title">Diploma: Computer Engineering</div>
+                <div class="path-node-sub">Govt. Polytechnic Murtizapur · 2021–2024</div>
+                <div class="path-node-badge">Distinction · Complete</div>
+              </div>
+            </div>
+
+            <div class="path-node active">
+              <div class="path-node-dot">▶</div>
+              <div class="path-node-info">
+                <div class="path-node-title">B.Tech CSE — Active</div>
+                <div class="path-node-sub">Teerthankar Mahaveer University · 2024–2027</div>
+                <div class="path-node-badge">CGPA 7.2 · In Progress</div>
+              </div>
+            </div>
+
+            <div class="path-node active">
+              <div class="path-node-dot">▶</div>
+              <div class="path-node-info">
+                <div class="path-node-title">Security Learning Path</div>
+                <div class="path-node-sub">HTB Academy · CCNA · Linux Fundamentals</div>
+                <div class="path-node-badge">Ongoing · Parallel Track</div>
+              </div>
+            </div>
+
+            <div class="path-node future">
+              <div class="path-node-dot">◇</div>
+              <div class="path-node-info">
+                <div class="path-node-title">Security / Engineering Role</div>
+                <div class="path-node-sub">Target: 2027+</div>
+                <div class="path-node-badge" style="background:rgba(249,87,56,0.08);color:var(--orange)">Future Goal</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       PROJECTS SECTION — HORIZONTAL SCROLL
+  ============================================= -->
+  <div id="projects-wrapper" aria-label="Projects">
+
+    <div class="projects-header">
+      <div>
+        <div class="section-label">Projects</div>
+        <h2 class="projects-header-heading">SELECTED<br>WORK</h2>
+      </div>
+      <div class="projects-counter">
+        Card <span id="proj-current">1</span> / <span id="proj-total">5</span>
+      </div>
+    </div>
+
+    <!-- The sticky viewport -->
+    <div class="projects-sticky-section" id="projects-sticky" aria-live="polite">
+      <div class="projects-track-wrap">
+        <div class="projects-track" id="projects-track" role="list">
+
+          <!-- Card 01 -->
+          <article class="project-card" role="listitem">
+            <div class="project-id">[PROJECT_01] · C++ / JavaScript</div>
+            <div class="project-name">TUX-PET-JS</div>
+            <p class="project-desc">
+              Desktop mascot pet featuring Tux, GNU, and Ferris as cursor-following companions. 
+              A fork of Neko.js reimagined for open-source mascots — smooth cursor tracking, 
+              idle animations, and cross-platform desktop integration.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">C++</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Desktop</span>
+              <span class="project-tag">Fork</span>
+              <span class="project-tag">Neko.js</span>
+            </div>
+            <a href="https://github.com/aaditya-dakhore/tux-pet-js" target="_blank" rel="noopener noreferrer" class="project-link">
+              View on GitHub →
+            </a>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="project-card" role="listitem">
+            <div class="project-id">[PROJECT_02] · Python / AI</div>
+            <div class="project-name">TRUECHECK</div>
+            <p class="project-desc">
+              Barcode-scanning ingredient analyzer that tells you what's really in your food. 
+              Scans a barcode, fetches data from OpenFoodFacts, and uses Groq AI to analyze 
+              ingredients for health concerns. Firebase for user data persistence.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">Flask</span>
+              <span class="project-tag">Python</span>
+              <span class="project-tag">Groq AI</span>
+              <span class="project-tag">Firebase</span>
+              <span class="project-tag">OpenFoodFacts</span>
+            </div>
+            <a href="https://github.com/aaditya-dakhore/TrueCheck-backend" target="_blank" rel="noopener noreferrer" class="project-link">
+              View on GitHub →
+            </a>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="project-card" role="listitem">
+            <div class="project-id">[PROJECT_03] · Android / Kotlin</div>
+            <div class="project-name">HABITQUEST</div>
+            <p class="project-desc">
+              Gamified habit tracker built on RPG mechanics — build streaks, earn XP, 
+              level up your character, complete quests. Makes habit-building feel like 
+              playing a game. Full Android native implementation.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">Android</span>
+              <span class="project-tag">RPG</span>
+              <span class="project-tag">Gamification</span>
+              <span class="project-tag">Java</span>
+            </div>
+            <a href="https://github.com/aaditya-dakhore/habitquest" target="_blank" rel="noopener noreferrer" class="project-link">
+              View on GitHub →
+            </a>
+          </article>
+
+          <!-- Card 04 -->
+          <article class="project-card" role="listitem">
+            <div class="project-id">[PROJECT_04] · Python / Automation</div>
+            <div class="project-name">ODDSHAWK</div>
+            <p class="project-desc">
+              Multi-site sports odds tracking automation bot. Monitors odds from multiple 
+              betting platforms simultaneously, detects value opportunities, and aggregates 
+              data into usable format — built with Python scraping and automation pipelines.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">Automation</span>
+              <span class="project-tag">Scraping</span>
+              <span class="project-tag">Data</span>
+            </div>
+            <a href="https://github.com/aaditya-dakhore/oddsHawk" target="_blank" rel="noopener noreferrer" class="project-link">
+              View on GitHub →
+            </a>
+          </article>
+
+          <!-- Card 05 -->
+          <article class="project-card" role="listitem">
+            <div class="project-id">[PROJECT_05] · Java / Systems</div>
+            <div class="project-name">ZTHREAD</div>
+            <p class="project-desc">
+              Linux-native Java event runtime engineered for near-zero idle CPU consumption. 
+              A fork that optimizes thread scheduling and I/O event loops for server-side 
+              Java applications running on Linux — systems-level performance tuning.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">Java</span>
+              <span class="project-tag">Linux</span>
+              <span class="project-tag">Systems</span>
+              <span class="project-tag">Runtime</span>
+              <span class="project-tag">Fork</span>
+            </div>
+            <a href="https://github.com/aaditya-dakhore/zThread" target="_blank" rel="noopener noreferrer" class="project-link">
+              View on GitHub →
+            </a>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Progress pips -->
+      <div class="projects-progress-bar" id="projects-pips" aria-hidden="true">
+        <div class="progress-pip active" data-index="0"></div>
+        <div class="progress-pip"        data-index="1"></div>
+        <div class="progress-pip"        data-index="2"></div>
+        <div class="progress-pip"        data-index="3"></div>
+        <div class="progress-pip"        data-index="4"></div>
+      </div>
+    </div>
+
+    <!-- Scroll spacer — height set by JS to control scroll duration -->
+    <div class="projects-scroll-spacer" id="projects-spacer"></div>
+
+  </div>
+
+  <!-- =============================================
+       LAB / HTB SECTION
+  ============================================= -->
+  <section id="lab" aria-label="Lab and certifications">
+    <div class="section-inner">
+      <div class="section-label">Lab</div>
+
+      <div class="lab-grid">
+
+        <div class="lab-left reveal">
+          <h2>TECHNICAL<br>LAB</h2>
+
+          <!-- HTB Progress -->
+          <div class="progress-report">
+            <div class="progress-report-label">
+              <span>HTB ACADEMY</span>
+              <span>STATUS: IN PROGRESS</span>
+            </div>
+            <div class="progress-report-title">Junior Cybersecurity Analyst Path</div>
+            <div class="progress-bar-wrap" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="HTB path completion 42%">
+              <div class="progress-bar-fill"></div>
+            </div>
+            <div class="progress-bar-pct">42% complete</div>
+
+            <ul class="lab-modules">
+              <li class="lab-module"><span class="lab-module-status done"></span>Introduction to Academy</li>
+              <li class="lab-module"><span class="lab-module-status done"></span>Linux Fundamentals</li>
+              <li class="lab-module"><span class="lab-module-status done"></span>Introduction to Networking</li>
+              <li class="lab-module"><span class="lab-module-status progress"></span>Web Requests &amp; HTTP</li>
+              <li class="lab-module"><span class="lab-module-status progress"></span>JavaScript Deobfuscation</li>
+              <li class="lab-module"><span class="lab-module-status pending"></span>SQLMap Essentials</li>
+              <li class="lab-module"><span class="lab-module-status pending"></span>File Transfers &amp; Pivoting</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lab-right reveal reveal-delay-2">
+          <div class="spec-sheet">
+            <div class="spec-sheet-header">
+              <span class="spec-sheet-title">CERTIFICATIONS &amp; TRAINING · REF: AD-CERT-01</span>
+              <span class="spec-sheet-id">2024–2025</span>
+            </div>
+            <div class="spec-sheet-body">
+
+              <div class="lab-cert">
+                <div class="lab-cert-icon">CCNA<br>ITN</div>
+                <div class="lab-cert-info">
+                  <div class="lab-cert-name">Cisco CCNA: Introduction to Networks</div>
+                  <div class="lab-cert-sub">ISSUER: Cisco Networking Academy · STATUS: CERTIFIED</div>
+                </div>
+              </div>
+
+              <div class="lab-cert">
+                <div class="lab-cert-icon">HTB<br>JCA</div>
+                <div class="lab-cert-info">
+                  <div class="lab-cert-name">Junior Cybersecurity Analyst Path</div>
+                  <div class="lab-cert-sub">ISSUER: HackTheBox Academy · STATUS: IN PROGRESS</div>
+                </div>
+              </div>
+
+              <div class="lab-cert">
+                <div class="lab-cert-icon">LNX<br>FND</div>
+                <div class="lab-cert-info">
+                  <div class="lab-cert-name">Linux Fundamentals</div>
+                  <div class="lab-cert-sub">ISSUER: HackTheBox Academy · STATUS: COMPLETE</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SKILLS SECTION
+  ============================================= -->
+  <section id="skills" aria-label="Skills">
+    <div class="section-inner">
+      <div class="section-label">Skills</div>
+      <h2 class="skills-heading reveal">TECHNICAL<br>STACK</h2>
+
+      <div class="skills-matrix reveal reveal-delay-1">
+
+        <div class="skills-category">
+          <div class="skills-cat-label">Languages</div>
+          <ul class="skills-list">
+            <li><span class="skill-dot"></span> Python</li>
+            <li><span class="skill-dot"></span> Java</li>
+            <li><span class="skill-dot"></span> C++</li>
+            <li><span class="skill-dot muted"></span> JavaScript</li>
+            <li><span class="skill-dot muted"></span> HTML / CSS</li>
+            <li><span class="skill-dot muted"></span> Bash</li>
+          </ul>
+        </div>
+
+        <div class="skills-category">
+          <div class="skills-cat-label">Security</div>
+          <ul class="skills-list">
+            <li><span class="skill-dot cobalt" style="background:var(--cobalt)"></span> Networking (CCNA)</li>
+            <li><span class="skill-dot cobalt" style="background:var(--cobalt)"></span> Linux Administration</li>
+            <li><span class="skill-dot cobalt" style="background:var(--cobalt)"></span> Wireshark</li>
+            <li><span class="skill-dot cobalt" style="background:var(--cobalt)"></span> Nmap</li>
+            <li><span class="skill-dot cobalt" style="background:var(--cobalt)"></span> Burp Suite</li>
+            <li><span class="skill-dot muted"></span> HTB Academy</li>
+          </ul>
+        </div>
+
+        <div class="skills-category">
+          <div class="skills-cat-label">Tools</div>
+          <ul class="skills-list">
+            <li><span class="skill-dot orange" style="background:var(--orange)"></span> Git / GitHub</li>
+            <li><span class="skill-dot orange" style="background:var(--orange)"></span> Flask</li>
+            <li><span class="skill-dot orange" style="background:var(--orange)"></span> Firebase</li>
+            <li><span class="skill-dot orange" style="background:var(--orange)"></span> Android SDK</li>
+            <li><span class="skill-dot muted"></span> VS Code</li>
+            <li><span class="skill-dot muted"></span> IntelliJ IDEA</li>
+          </ul>
+        </div>
+
+        <div class="skills-category">
+          <div class="skills-cat-label">Platforms</div>
+          <ul class="skills-list">
+            <li><span class="skill-dot"></span> Linux (primary)</li>
+            <li><span class="skill-dot"></span> Android</li>
+            <li><span class="skill-dot muted"></span> Windows</li>
+            <li><span class="skill-dot cobalt" style="background:var(--cobalt)"></span> HackTheBox</li>
+            <li><span class="skill-dot muted"></span> GitHub</li>
+            <li><span class="skill-dot muted"></span> GCP / Firebase</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       CONTACT SECTION
+  ============================================= -->
+  <section id="contact" aria-label="Contact">
+    <div class="contact-inner">
+      <div class="contact-label-top">Get in Touch</div>
+
+      <h2 class="contact-heading reveal">
+        LET'S<br>BUILD<br><span class="line-orange">SOMETHING.</span>
+      </h2>
+
+      <div class="contact-form-like reveal reveal-delay-1" role="list">
+
+        <div class="contact-row" role="listitem">
+          <div class="contact-field-label">Email</div>
+          <div class="contact-field-value">
+            <a href="mailto:aadidakhore17@gmail.com" class="contact-link email">
+              aadidakhore17@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-row" role="listitem">
+          <div class="contact-field-label">GitHub</div>
+          <div class="contact-field-value">
+            <a href="https://github.com/aaditya-dakhore" target="_blank" rel="noopener noreferrer" class="contact-link">
+              github.com/aaditya-dakhore →
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-row" role="listitem">
+          <div class="contact-field-label">LinkedIn</div>
+          <div class="contact-field-value">
+            <a href="https://linkedin.com/in/aaditya-dakhore" target="_blank" rel="noopener noreferrer" class="contact-link">
+              linkedin.com/in/aaditya-dakhore →
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-row" role="listitem">
+          <div class="contact-field-label">Location</div>
+          <div class="contact-field-value">
+            <span style="font-family: var(--font-body); font-size: 0.9375rem; color: var(--muted);">
+              Maharashtra, India
+            </span>
+          </div>
+        </div>
+
+        <div class="contact-row" role="listitem">
+          <div class="contact-field-label">Response Time</div>
+          <div class="contact-field-value">
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--cobalt);">
+              &lt; 48 hours
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="contact-coords">
+        // COORDINATES: 19.7515° N, 75.7139° E — Maharashtra, India<br>
+        // OPEN TO: Internships · Collaborations · Open Source
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+  ============================================= -->
+  <footer>
+    <div class="footer-text">
+      <span class="footer-cobalt">v1.0.0</span> · Built by Aaditya Dakhore · 2025
+    </div>
+    <div class="footer-text">
+      Concept 02 — The Cobalt Constructivist · <span class="footer-cobalt">#1d4ed8</span>
+    </div>
+  </footer>
+
+  <!-- =============================================
+       JAVASCRIPT
+  ============================================= -->
+  <script>
+    'use strict';
+
+    /* -----------------------------------------------
+       LOADER
+    ----------------------------------------------- */
+    (function initLoader() {
+      const loader = document.getElementById('loader');
+      if (!loader) return;
+
+      // Skip loader for returning visitors in same session
+      if (sessionStorage.getItem('cc02-visited')) {
+        loader.style.display = 'none';
+        document.body.style.overflow = '';
+        return;
+      }
+
+      document.body.style.overflow = 'hidden';
+
+      // Hide after animation completes (~1.8s)
+      setTimeout(function () {
+        loader.classList.add('hidden');
+        document.body.style.overflow = '';
+        sessionStorage.setItem('cc02-visited', '1');
+        // Remove from DOM after fade
+        setTimeout(function () { loader.remove(); }, 600);
+      }, 1800);
+    })();
+
+    /* -----------------------------------------------
+       MOBILE NAV TOGGLE
+    ----------------------------------------------- */
+    var hamburger = document.getElementById('hamburger');
+    var mobileNav = document.getElementById('mobile-nav');
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      mobileNav.setAttribute('aria-hidden', 'true');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+
+    if (hamburger) {
+      hamburger.addEventListener('click', function () {
+        var isOpen = mobileNav.classList.toggle('open');
+        mobileNav.setAttribute('aria-hidden', String(!isOpen));
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+
+    /* -----------------------------------------------
+       ACTIVE NAV LINKS (IntersectionObserver)
+    ----------------------------------------------- */
+    (function initNavHighlight() {
+      var sections = document.querySelectorAll('section[id], div[id="projects-wrapper"]');
+      var navLinks = document.querySelectorAll('.nav-links a');
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var id = entry.target.id;
+            navLinks.forEach(function (link) {
+              var href = link.getAttribute('href').replace('#', '');
+              link.classList.toggle('active', href === id);
+            });
+          }
+        });
+      }, { rootMargin: '-50% 0px -50% 0px' });
+
+      sections.forEach(function (s) { observer.observe(s); });
+    })();
+
+    /* -----------------------------------------------
+       SCROLL REVEAL
+    ----------------------------------------------- */
+    (function initReveal() {
+      var revealEls = document.querySelectorAll('.reveal');
+      if (!revealEls.length) return;
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      revealEls.forEach(function (el) { observer.observe(el); });
+    })();
+
+    /* -----------------------------------------------
+       PROJECTS HORIZONTAL SCROLL (STICKY + SCROLL)
+    ----------------------------------------------- */
+    (function initProjectsScroll() {
+      var wrapper   = document.getElementById('projects-wrapper');
+      var sticky    = document.getElementById('projects-sticky');
+      var track     = document.getElementById('projects-track');
+      var spacer    = document.getElementById('projects-spacer');
+      var pips      = document.querySelectorAll('.progress-pip');
+      var currentEl = document.getElementById('proj-current');
+
+      if (!wrapper || !sticky || !track || !spacer) return;
+
+      var CARD_WIDTH = 0;
+      var GAP        = 32; // 2rem
+      var NUM_CARDS  = track.children.length;
+      var totalTravel = 0;
+
+      function measure() {
+        var card = track.querySelector('.project-card');
+        if (!card) return;
+        CARD_WIDTH  = card.offsetWidth;
+        totalTravel = (CARD_WIDTH + GAP) * (NUM_CARDS - 1);
+
+        // Set spacer height so scroll covers the full track travel
+        var stickyH = sticky.offsetHeight;
+        spacer.style.height = (totalTravel + stickyH * 0.5) + 'px';
+      }
+
+      function getProgress() {
+        // Position of the wrapper's top relative to viewport
+        var rect = wrapper.getBoundingClientRect();
+        var stickyH = sticky.offsetHeight;
+        var spacerH = parseFloat(spacer.style.height) || 0;
+
+        // How far we've scrolled inside the wrapper
+        var scrolled = -rect.top; // 0 at start, grows as we scroll down
+
+        // Clamp between 0 and totalTravel
+        var progress = Math.max(0, Math.min(1, scrolled / (spacerH - stickyH * 0.5)));
+        return progress;
+      }
+
+      function update() {
+        var p = getProgress();
+        var tx = -p * totalTravel;
+        track.style.transform = 'translateX(' + tx + 'px)';
+
+        // Which card is "active"
+        var activeIdx = Math.round(p * (NUM_CARDS - 1));
+
+        // Update pips
+        pips.forEach(function (pip, i) {
+          pip.classList.toggle('active', i === activeIdx);
+        });
+
+        // Update counter
+        if (currentEl) currentEl.textContent = activeIdx + 1;
+      }
+
+      measure();
+      window.addEventListener('resize', function () { measure(); update(); }, { passive: true });
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    })();
+
+  </script>
+</body>
+</html>
