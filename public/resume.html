@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aaditya Dakhore — Resume</title>
+    <meta name="description" content="Resume of Aaditya Dakhore — Computer Science Student, Security Learner, and Software Builder." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --canvas: #faf9f6;
+        --surface: #ffffff;
+        --border: #e5e2db;
+        --border-subtle: #edeae3;
+        --text: #0a0a0a;
+        --text-secondary: #524f4a;
+        --text-muted: #827c75;
+        --cobalt: #1d4ed8;
+        --cobalt-dim: rgba(29, 78, 216, 0.08);
+        --cobalt-border: rgba(29, 78, 216, 0.30);
+        --orange: #f95738;
+        --orange-dim: rgba(249, 87, 56, 0.10);
+        --font-display: 'Unbounded', sans-serif;
+        --font-body: 'Space Grotesk', sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background-color: var(--canvas);
+        color: var(--text);
+        line-height: 1.5;
+        padding: 2.5rem 1.5rem;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .resume-container {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: 0 12px 36px rgba(10, 10, 10, 0.06);
+        padding: 3rem;
+        position: relative;
+      }
+
+      .top-accent-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--cobalt);
+      }
+
+      .action-bar {
+        max-width: 860px;
+        margin: 0 auto 1.5rem auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+      }
+
+      .action-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        cursor: pointer;
+        font-family: inherit;
+        font-size: inherit;
+        text-decoration: none;
+        transition: all 0.15s ease;
+      }
+
+      .action-btn:hover {
+        background: var(--cobalt-dim);
+        border-color: var(--cobalt);
+        color: var(--cobalt);
+      }
+
+      .action-btn.primary {
+        background: var(--cobalt);
+        color: #ffffff;
+        border-color: var(--cobalt);
+      }
+
+      .action-btn.primary:hover {
+        background: #1e40af;
+      }
+
+      header {
+        border-bottom: 2px solid var(--cobalt);
+        padding-bottom: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .header-name {
+        font-family: var(--font-display);
+        font-size: 2.25rem;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        margin-bottom: 0.5rem;
+      }
+
+      .header-title {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        color: var(--cobalt);
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        margin-bottom: 1rem;
+      }
+
+      .contact-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+      }
+
+      .contact-strip a {
+        color: inherit;
+        text-decoration: none;
+        border-bottom: 1px dotted var(--border);
+      }
+
+      .contact-strip a:hover {
+        color: var(--cobalt);
+        border-color: var(--cobalt);
+      }
+
+      section {
+        margin-bottom: 2rem;
+      }
+
+      section:last-child {
+        margin-bottom: 0;
+      }
+
+      .section-heading {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.4rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-heading span.tag {
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        font-weight: 600;
+        color: var(--cobalt);
+        background: var(--cobalt-dim);
+        border: 1px solid var(--cobalt-border);
+        padding: 0.15rem 0.4rem;
+        border-radius: 2px;
+      }
+
+      .summary-text {
+        font-size: 0.925rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      .entry {
+        margin-bottom: 1.25rem;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .entry-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .entry-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .entry-date {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .entry-subtitle {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--cobalt);
+        margin-bottom: 0.5rem;
+      }
+
+      .entry-bullets {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .entry-bullets li {
+        position: relative;
+        padding-left: 1.25rem;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.35rem;
+        line-height: 1.5;
+      }
+
+      .entry-bullets li::before {
+        content: "▪";
+        position: absolute;
+        left: 0;
+        color: var(--cobalt);
+        font-size: 0.9rem;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+      }
+
+      .skill-card {
+        background: var(--canvas);
+        border: 1px solid var(--border);
+        padding: 0.85rem 1rem;
+        border-radius: 4px;
+      }
+
+      .skill-card-title {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--cobalt);
+        margin-bottom: 0.4rem;
+      }
+
+      .skill-card-items {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        line-height: 1.45;
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+          padding: 0;
+        }
+
+        .action-bar {
+          display: none !important;
+        }
+
+        .resume-container {
+          box-shadow: none !important;
+          border: none !important;
+          padding: 0 !important;
+          max-width: 100% !important;
+        }
+
+        .top-accent-bar {
+          display: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        body {
+          padding: 1rem 0.5rem;
+        }
+        .resume-container {
+          padding: 1.5rem 1rem;
+        }
+        .header-name {
+          font-size: 1.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="action-bar">
+      <a href="/" class="action-btn">
+        <span>← Back to Portfolio</span>
+      </a>
+      <button onclick="window.print()" class="action-btn primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span>Print / Save as PDF</span>
+      </button>
+    </div>
+
+    <main class="resume-container">
+      <div class="top-accent-bar"></div>
+
+      <header>
+        <h1 class="header-name">AADITYA DAKHORE</h1>
+        <div class="header-title">B.Tech CSE · Cybersecurity & Software Engineering Student</div>
+        <div class="contact-strip">
+          <span>📧 <a href="mailto:aadidakhore17@gmail.com">aadidakhore17@gmail.com</a></span>
+          <span>📞 <a href="tel:+919766871022">+91 97668 71022</a></span>
+          <span>📍 Nagpur, Maharashtra, India</span>
+          <span>🔗 <a href="https://linkedin.com/in/aaditya-dakhore" target="_blank" rel="noopener">linkedin.com/in/aaditya-dakhore</a></span>
+          <span>💻 <a href="https://github.com/aaditya-dakhore" target="_blank" rel="noopener">github.com/aaditya-dakhore</a></span>
+        </div>
+      </header>
+
+      <!-- Profile -->
+      <section>
+        <h2 class="section-heading"><span class="tag">[01]</span> Profile</h2>
+        <p class="summary-text">
+          Computer Science student with hands-on experience in Python, Flask, REST APIs, Linux, and Android development. Currently pursuing practical cybersecurity training through HTB Academy's Junior Cybersecurity Analyst path. Seeking an internship where I can contribute to backend development, security operations, and cloud-based systems while continuing to grow as a software engineer.
+        </p>
+      </section>
+
+      <!-- Education -->
+      <section>
+        <h2 class="section-heading"><span class="tag">[02]</span> Education</h2>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">B.Tech – Computer Science & Engineering</span>
+            <span class="entry-date">2024 – 2027</span>
+          </div>
+          <div class="entry-subtitle">Teerthankar Mahaveer University · CGPA: 7.2 / 10.0</div>
+        </div>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Diploma – Computer Engineering</span>
+            <span class="entry-date">2021 – 2024</span>
+          </div>
+          <div class="entry-subtitle">Government Polytechnic, Murtizapur · Distinction Awarded</div>
+        </div>
+      </section>
+
+      <!-- Technical Skills -->
+      <section>
+        <h2 class="section-heading"><span class="tag">[03]</span> Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-card-title">Languages & Tools</div>
+            <div class="skill-card-items">Python, Bash, Linux, Git, Flask, Firebase, Android (Java/XML)</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-title">Cybersecurity</div>
+            <div class="skill-card-items">HTB Academy (Junior Cybersecurity Analyst Path - In Progress), Linux Fundamentals, Cisco CCNA: ITN Certified</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card-title">Engineering Concepts</div>
+            <div class="skill-card-items">Computer Networking, REST APIs, SIEM basics, Android App Security & Lifecycle Testing</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section>
+        <h2 class="section-heading"><span class="tag">[04]</span> Projects</h2>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">TrueCheck – Barcode Ingredient Analysis App</span>
+            <span class="entry-date"><a href="https://github.com/rookie17/TrueCheck-backend" target="_blank" rel="noopener" style="color: var(--cobalt); text-decoration: none; font-family: var(--font-mono); font-size: 0.75rem;">GitHub ↗</a></span>
+          </div>
+          <div class="entry-subtitle">Flask · OpenFoodFacts API · Groq API · Firebase</div>
+          <ul class="entry-bullets">
+            <li>Built an application backend that scans product barcodes and retrieves structured ingredient taxonomy via OpenFoodFacts API.</li>
+            <li>Integrated Groq API for rapid LLM-powered nutritional analysis, generating ingredient health flags and overall product ratings.</li>
+            <li>Architected a custom ingredients profile database with structured fields (categories, processing level, health warnings).</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">tux-pet-js – Desktop Interactive Mascot</span>
+            <span class="entry-date"><a href="https://github.com/aaditya-dakhore/tux-pet-js" target="_blank" rel="noopener" style="color: var(--cobalt); text-decoration: none; font-family: var(--font-mono); font-size: 0.75rem;">GitHub ↗</a></span>
+          </div>
+          <div class="entry-subtitle">JavaScript · C++ · DOM Animation · Physics</div>
+          <ul class="entry-bullets">
+            <li>Extended desktop companion featuring Tux the Linux penguin with cursor-reactive velocity vectors and boundary physics.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Smart Food Shopping App – Capstone Project</span>
+            <span class="entry-date">Collaborative Capstone</span>
+          </div>
+          <div class="entry-subtitle">Android · Java · IoT Hardware Authentication</div>
+          <ul class="entry-bullets">
+            <li>Led a development team integrating native Android mobile architecture with IoT hardware authentication for smart delivery.</li>
+            <li>Implemented an optimized authentication flow for secure, tamper-evident parcel pickup and contactless locker unlocking.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Work Experience -->
+      <section>
+        <h2 class="section-heading"><span class="tag">[05]</span> Work Experience</h2>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Android Development Intern</span>
+            <span class="entry-date">2023</span>
+          </div>
+          <div class="entry-subtitle">Mountreach Solution Pvt. Ltd.</div>
+          <ul class="entry-bullets">
+            <li>Resolved Android application bugs reported by student users, reducing error recurrence across multiple target devices.</li>
+            <li>Developed and improved UI components for smoother navigation and more intuitive user workflows.</li>
+            <li>Conducted compatibility audits across diverse Android OS versions and hardware screen form factors.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Intern</span>
+            <span class="entry-date">2023</span>
+          </div>
+          <div class="entry-subtitle">UEF Edtech Pvt. Ltd.</div>
+          <ul class="entry-bullets">
+            <li>Collaborated with engineering peers on technical group projects and software problem-solving tasks.</li>
+            <li>Applied computer science fundamentals to industry scenarios during the structured internship curriculum.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Achievements & Activities -->
+      <section>
+        <h2 class="section-heading"><span class="tag">[06]</span> Achievements & Activities</h2>
+        <ul class="entry-bullets">
+          <li><strong>Diploma with Distinction:</strong> Awarded by Government Polytechnic, Murtizapur (2021–2024).</li>
+          <li><strong>Competitive Athletics:</strong> Runner-up on Chess Team · Winner on Table Tennis Team (2023–24).</li>
+          <li><strong>Hands-on Labs:</strong> Actively completing the Hack The Box Junior Cybersecurity Analyst curriculum and laboratory challenges.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

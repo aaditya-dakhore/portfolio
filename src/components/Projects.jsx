@@ -36,6 +36,15 @@ const PROJECTS = [
     tags: ['Android', 'Java/XML', 'SQLite', 'Game Mechanics', 'Material UI'],
     github: null,
     live: null
+  },
+  {
+    num: 'N',
+    title: 'many more...',
+    category: 'Archive & Lab',
+    description: 'Continuous experiments, security tools, automation scripts, and learning repositories built across my journey.',
+    tags: ['Open Source', 'Security Scripts', 'Automation', 'GitHub'],
+    github: 'https://github.com/aaditya-dakhore?tab=repositories',
+    live: null
   }
 ]
 
@@ -104,7 +113,7 @@ export function Projects() {
           <div className="h-px flex-1 max-w-[80px]" style={{ backgroundColor: 'var(--border)' }} />
         </div>
         <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-12" style={{ fontFamily: 'var(--font-display)' }}>
-          Selected Works
+          Works
         </h2>
 
         <div className="space-y-6">
@@ -155,7 +164,7 @@ export function Projects() {
                     className="inline-flex items-center gap-2 text-xs font-mono font-medium hover:underline"
                     style={{ color: 'var(--cobalt)' }}
                   >
-                    <span>View GitHub</span>
+                    <span>{project.num === 'N' ? 'Explore All Repositories' : 'View GitHub'}</span>
                     <span>↗</span>
                   </a>
                 )}
@@ -211,7 +220,7 @@ export function Projects() {
               <div className="h-px w-12" style={{ backgroundColor: 'var(--border)' }} />
             </div>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
-              Selected Works
+              Works
             </h2>
           </div>
 
@@ -321,7 +330,7 @@ export function Projects() {
                           className="inline-flex items-center gap-1.5 text-xs font-mono font-medium hover:underline"
                           style={{ color: 'var(--cobalt)' }}
                         >
-                          <span>View GitHub</span>
+                          <span>{project.num === 'N' ? 'Explore All Repositories' : 'View GitHub'}</span>
                           <span>↗</span>
                         </a>
                       )}

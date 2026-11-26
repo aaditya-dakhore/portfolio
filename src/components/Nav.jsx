@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import ResumeModal from './ResumeModal'
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About', coord: '[01]' },
@@ -11,6 +12,7 @@ const NAV_ITEMS = [
 export function Nav({ theme, onToggleTheme }) {
   const [activeSection, setActiveSection] = useState('hero')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [resumeOpen, setResumeOpen] = useState(false)
 
   useEffect(() => {
     const sectionIds = ['hero', 'about', 'projects', 'lab', 'skills', 'contact']
@@ -59,7 +61,7 @@ export function Nav({ theme, onToggleTheme }) {
         style={{ zIndex: 'var(--z-nav)' }}
       >
         <nav
-          className="flex items-center gap-3 px-4 py-2.5 rounded-full transition-all duration-300"
+          className="flex items-center gap-2 sm:gap-3 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full transition-all duration-300"
           style={{
             backgroundColor: 'var(--glass-bg)',
             border: '1px solid var(--glass-border)',
@@ -109,6 +111,29 @@ export function Nav({ theme, onToggleTheme }) {
                 </a>
               )
             })}
+
+            {/* Resume Button in Header */}
+            <button
+              type="button"
+              onClick={() => setResumeOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all hover:scale-105 active:scale-95 ml-1"
+              style={{
+                fontFamily: 'var(--font-body)',
+                color: 'var(--orange)',
+                backgroundColor: 'var(--orange-dim)',
+                border: '1px solid rgba(249, 87, 56, 0.35)',
+              }}
+              aria-label="Open Resume"
+              title="Open Resume"
+            >
+              <span className="text-[10px] font-mono tracking-tight" style={{ color: 'var(--orange)' }}>
+                [CV]
+              </span>
+              <span>Resume</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+              </svg>
+            </button>
           </div>
 
           {/* Vertical Divider */}
@@ -131,12 +156,10 @@ export function Nav({ theme, onToggleTheme }) {
             title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
           >
             {theme === 'light' ? (
-              /* Moon icon for light mode (switch to dark) */
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
               </svg>
             ) : (
-              /* Sun icon for dark mode (switch to light) */
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="5" />
                 <line x1="12" y1="1" x2="12" y2="3" />
@@ -216,9 +239,35 @@ export function Nav({ theme, onToggleTheme }) {
                 </a>
               )
             })}
+
+            {/* Mobile Resume Link */}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false)
+                setResumeOpen(true)
+              }}
+              className="flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer mt-1"
+              style={{
+                color: 'var(--orange)',
+                backgroundColor: 'var(--orange-dim)',
+                border: '1px solid rgba(249, 87, 56, 0.35)',
+              }}
+            >
+              <span>Resume</span>
+              <span className="text-xs font-mono" style={{ color: 'var(--orange)' }}>
+                [CV] ↗
+              </span>
+            </button>
           </div>
         </div>
       )}
+
+      {/* Interactive Resume Modal */}
+      <ResumeModal
+        isOpen={resumeOpen}
+        onClose={() => setResumeOpen(false)}
+      />
     </>
   )
 }
