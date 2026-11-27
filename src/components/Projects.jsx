@@ -98,115 +98,139 @@ export function Projects() {
     }
   }, [isMobileOrReduced])
 
-  // Current project index for indicator (0 to 3)
+  // Current project index for indicator (0 to 4)
   const activeIndex = Math.min(
     Math.floor(scrollFraction * PROJECTS.length),
     PROJECTS.length - 1
   )
 
-  // Mobile / Reduced motion layout: standard responsive stack
+  // Mobile / Reduced motion layout: Concept 02 card typography stack
   if (isMobileOrReduced) {
     return (
       <section id="projects" className="py-24 border-t w-full" style={{ borderColor: 'var(--border)' }}>
         <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="flex items-center gap-3 mb-3">
-          <span className="font-mono text-xs tracking-widest uppercase font-semibold" style={{ color: 'var(--cobalt)' }}>
-            [02] · PROJECTS
-          </span>
-          <div className="h-px flex-1 max-w-[80px]" style={{ backgroundColor: 'var(--border)' }} />
-        </div>
-        <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-12" style={{ fontFamily: 'var(--font-display)' }}>
-          Works
-        </h2>
+          <div className="flex items-center gap-3 mb-3">
+            <span className="font-mono text-xs tracking-widest uppercase font-semibold" style={{ color: 'var(--cobalt)' }}>
+              [02] · PROJECTS
+            </span>
+            <div className="h-px flex-1 max-w-[80px]" style={{ backgroundColor: 'var(--border)' }} />
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-12" style={{ fontFamily: 'var(--font-display)' }}>
+            Works
+          </h2>
 
-        <div className="space-y-6">
-          {PROJECTS.map((project) => {
-            const isTux = project.title === 'tux-pet-js'
-            return (
-              <div
-                key={project.num}
-                ref={isTux ? mobileTuxCardRef : null}
-                className="p-6 rounded-2xl construct-card relative overflow-hidden"
-                style={{
-                  backgroundColor: 'var(--surface)',
-                  border: '1px solid var(--border)'
-                }}
-              >
-                {/* Mobile Tux Mascot if tux-pet-js */}
-                {isTux && <TuxCardMascot containerRef={mobileTuxCardRef} />}
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-2xl font-black" style={{ fontFamily: 'var(--font-display)', color: 'var(--cobalt)' }}>
-                  {project.num}
-                </span>
-                <span className="text-xs font-mono px-2 py-0.5 rounded" style={{ backgroundColor: 'var(--surface-raised)', color: 'var(--text-muted)' }}>
-                  {project.category}
-                </span>
-              </div>
-              <h3 className="text-xl font-bold mb-3" style={{ fontFamily: 'var(--font-display)', color: 'var(--text)' }}>
-                {project.title}
-              </h3>
-              <p className="text-sm leading-relaxed mb-6 font-normal" style={{ color: 'var(--text-secondary)' }}>
-                {project.description}
-              </p>
-              <div className="flex flex-wrap gap-1.5 mb-6">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs font-mono px-2 py-1 rounded"
-                    style={{
-                      backgroundColor: 'var(--surface-raised)',
-                      border: '1px solid var(--border-subtle)',
-                      color: 'var(--text-secondary)'
-                    }}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <div className="flex items-center gap-3 pt-4 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-mono font-medium hover:underline"
-                    style={{ color: 'var(--cobalt)' }}
-                  >
-                    <span>{project.num === 'N' ? 'Explore All Repositories' : 'View GitHub'}</span>
-                    <span>↗</span>
-                  </a>
-                )}
-                {project.live && (
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-mono font-medium hover:underline ml-4"
-                    style={{ color: 'var(--orange)' }}
-                  >
-                    <span>Live Demo</span>
-                    <span>↗</span>
-                  </a>
-                )}
-              </div>
-            </div>
-          )
-        })}
-        </div>
+          <div className="space-y-8">
+            {PROJECTS.map((project, idx) => {
+              const isTux = project.title === 'tux-pet-js'
+              const accentColor = idx % 2 === 0 ? 'var(--cobalt)' : 'var(--orange)'
+              return (
+                <article
+                  key={project.num}
+                  ref={isTux ? mobileTuxCardRef : null}
+                  className="p-8 construct-card relative overflow-hidden flex flex-col justify-between transition-all"
+                  style={{
+                    backgroundColor: 'var(--surface)',
+                    border: '1px solid var(--border)'
+                  }}
+                >
+                  {/* Concept 02 4px Top Accent Bar (alternating cobalt / orange) */}
+                  <div
+                    className="absolute top-0 left-0 right-0 h-1"
+                    style={{ backgroundColor: accentColor }}
+                  />
+
+                  {/* Mobile Tux Mascot if tux-pet-js */}
+                  {isTux && <TuxCardMascot containerRef={mobileTuxCardRef} />}
+
+                  <div>
+                    {/* project-id typography */}
+                    <div
+                      className="font-mono text-[10.5px] uppercase tracking-[0.15em] mb-4"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      [PROJECT_{project.num}] · {project.category}
+                    </div>
+
+                    {/* project-name typography: Anton headline */}
+                    <div
+                      className="text-3xl sm:text-4xl font-normal tracking-[0.01em] uppercase leading-none mb-3"
+                      style={{ fontFamily: 'var(--font-headline)', color: 'var(--text)' }}
+                    >
+                      {project.title}
+                    </div>
+
+                    {/* project-desc typography: Space Grotesk */}
+                    <p
+                      className="text-[15px] leading-[1.65] font-normal mb-6"
+                      style={{ fontFamily: 'var(--font-body)', color: 'var(--text-secondary)' }}
+                    >
+                      {project.description}
+                    </p>
+                  </div>
+
+                  <div>
+                    {/* project-tags */}
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="inline-block px-2.5 py-1 font-mono text-[10.5px] tracking-[0.08em]"
+                          style={{
+                            backgroundColor: 'var(--cobalt-dim)',
+                            color: 'var(--cobalt)',
+                            border: '1px solid rgba(29, 78, 216, 0.15)'
+                          }}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* project-link */}
+                    <div className="flex items-center gap-5 pt-4 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.1em] uppercase pb-0.5 border-b hover:opacity-80 transition-opacity"
+                          style={{ color: 'var(--cobalt)', borderColor: 'var(--cobalt)' }}
+                        >
+                          <span>{project.num === 'N' ? 'Explore All Repositories' : 'View on GitHub'}</span>
+                          <span>→</span>
+                        </a>
+                      )}
+                      {project.live && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.1em] uppercase pb-0.5 border-b hover:opacity-80 transition-opacity"
+                          style={{ color: 'var(--orange)', borderColor: 'var(--orange)' }}
+                        >
+                          <span>Live Demo</span>
+                          <span>→</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
         </div>
       </section>
     )
   }
 
-  // Desktop Horizontal Sticky Scroll
-  // Outer container height = 100vh * (4 cards + 1) = 500vh
+  // Desktop Horizontal Sticky Scroll — Exact Concept 02 Geometry & Typography
   const totalCards = PROJECTS.length
-  // Track movement: each card is 520px wide + 32px gap
-  const cardWidth = 540
+  // Concept 02 card width = 380px, gap = 32px (2rem)
+  const cardWidth = 380
   const cardGap = 32
   const totalTrackWidth = (cardWidth + cardGap) * totalCards
-  // Translate from 0 to -(totalTrackWidth - windowWidth + padding)
-  const maxShift = Math.max(0, totalTrackWidth - 600)
+  // Translate from 0 across total travel
+  const maxShift = Math.max(0, totalTrackWidth - 550)
   const currentTranslateX = -scrollFraction * maxShift
 
   return (
@@ -246,10 +270,10 @@ export function Projects() {
         </div>
 
         {/* Horizontal Track Area */}
-        <div className="w-full my-auto overflow-hidden py-4">
+        <div className="w-full my-auto overflow-hidden py-6">
           <div
             ref={trackRef}
-            className="flex items-center gap-8 transition-transform duration-100 ease-out will-change-transform"
+            className="flex items-stretch gap-8 transition-transform duration-100 ease-out will-change-transform"
             style={{
               transform: `translate3d(${currentTranslateX}px, 0, 0)`
             }}
@@ -257,77 +281,67 @@ export function Projects() {
             {PROJECTS.map((project, idx) => {
               const isCurrent = idx === activeIndex
               const isTux = project.title === 'tux-pet-js'
+              const accentColor = idx % 2 === 0 ? 'var(--cobalt)' : 'var(--orange)'
               return (
-                <div
+                <article
                   key={project.num}
                   ref={isTux ? tuxCardRef : null}
-                  className="rounded-2xl p-8 flex flex-col justify-between flex-shrink-0 transition-all duration-300 construct-card relative overflow-hidden"
+                  className="p-8 flex flex-col justify-between flex-shrink-0 transition-all duration-300 construct-card relative overflow-hidden"
                   style={{
                     width: `${cardWidth}px`,
-                    minHeight: '380px',
+                    minHeight: '440px',
                     backgroundColor: 'var(--surface)',
                     border: `1px solid ${isCurrent ? 'var(--cobalt-border)' : 'var(--border)'}`,
-                    boxShadow: isCurrent ? '0 16px 40px rgba(0,0,0,0.08)' : 'none'
+                    boxShadow: isCurrent ? '0 12px 36px rgba(29, 78, 216, 0.12)' : '0 4px 16px rgba(0,0,0,0.03)',
+                    transform: isCurrent ? 'translateY(-4px)' : 'none'
                   }}
                 >
+                  {/* Concept 02 4px Top Accent Bar (alternating cobalt / orange) */}
+                  <div
+                    className="absolute top-0 left-0 right-0 h-1 transition-all duration-300"
+                    style={{ backgroundColor: accentColor }}
+                  />
+
                   {/* Interactive Tux Mascot bounded inside this card */}
                   {isTux && <TuxCardMascot containerRef={tuxCardRef} />}
 
-                  {/* Top line accent */}
-                  <div
-                    className="absolute top-0 left-0 right-0 h-1 transition-all duration-300"
-                    style={{
-                      backgroundColor: isCurrent ? 'var(--cobalt)' : 'transparent'
-                    }}
-                  />
-
                   <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <span
-                        className="text-3xl font-black"
-                        style={{
-                          fontFamily: 'var(--font-display)',
-                          color: isCurrent ? 'var(--cobalt)' : 'var(--text-muted)'
-                        }}
-                      >
-                        {project.num}
-                      </span>
-                      <span
-                        className="text-xs font-mono px-2.5 py-1 rounded"
-                        style={{
-                          backgroundColor: 'var(--surface-raised)',
-                          color: 'var(--text-secondary)'
-                        }}
-                      >
-                        {project.category}
-                      </span>
+                    {/* project-id typography */}
+                    <div
+                      className="font-mono text-[10.5px] uppercase tracking-[0.15em] mb-4"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      [PROJECT_{project.num}] · {project.category}
                     </div>
 
-                    <h3
-                      className="text-2xl font-bold mb-4"
-                      style={{ fontFamily: 'var(--font-display)', color: 'var(--text)' }}
+                    {/* project-name typography: Anton headline */}
+                    <div
+                      className="text-4xl font-normal tracking-[0.01em] uppercase leading-none mb-3"
+                      style={{ fontFamily: 'var(--font-headline)', color: 'var(--text)' }}
                     >
                       {project.title}
-                    </h3>
+                    </div>
 
+                    {/* project-desc typography: Space Grotesk */}
                     <p
-                      className="text-sm leading-relaxed font-normal"
-                      style={{ color: 'var(--text-secondary)' }}
+                      className="text-[15px] leading-[1.65] font-normal mb-6"
+                      style={{ fontFamily: 'var(--font-body)', color: 'var(--text-secondary)' }}
                     >
                       {project.description}
                     </p>
                   </div>
 
-                  <div className="pt-6 mt-6 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
-                    <div className="flex flex-wrap gap-1.5 mb-6">
+                  <div className="pt-6 mt-auto border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+                    {/* project-tags */}
+                    <div className="flex flex-wrap gap-2 mb-6">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-xs font-mono px-2 py-0.5 rounded"
+                          className="inline-block px-2.5 py-1 font-mono text-[10.5px] tracking-[0.08em]"
                           style={{
-                            backgroundColor: 'var(--surface-raised)',
-                            border: '1px solid var(--border-subtle)',
-                            color: 'var(--text-secondary)'
+                            backgroundColor: 'var(--cobalt-dim)',
+                            color: 'var(--cobalt)',
+                            border: '1px solid rgba(29, 78, 216, 0.15)'
                           }}
                         >
                           {tag}
@@ -335,17 +349,18 @@ export function Projects() {
                       ))}
                     </div>
 
-                    <div className="flex items-center gap-4">
+                    {/* project-link */}
+                    <div className="flex items-center gap-5">
                       {project.github && (
                         <a
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-mono font-medium hover:underline"
-                          style={{ color: 'var(--cobalt)' }}
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.1em] uppercase pb-0.5 border-b hover:opacity-80 transition-opacity"
+                          style={{ color: 'var(--cobalt)', borderColor: 'var(--cobalt)' }}
                         >
-                          <span>{project.num === 'N' ? 'Explore All Repositories' : 'View GitHub'}</span>
-                          <span>↗</span>
+                          <span>{project.num === 'N' ? 'Explore All Repositories' : 'View on GitHub'}</span>
+                          <span>→</span>
                         </a>
                       )}
                       {project.live && (
@@ -353,16 +368,16 @@ export function Projects() {
                           href={project.live}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-mono font-medium hover:underline"
-                          style={{ color: 'var(--orange)' }}
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.1em] uppercase pb-0.5 border-b hover:opacity-80 transition-opacity"
+                          style={{ color: 'var(--orange)', borderColor: 'var(--orange)' }}
                         >
-                          <span>Live Deployment</span>
-                          <span>↗</span>
+                          <span>Live Demo</span>
+                          <span>→</span>
                         </a>
                       )}
                     </div>
                   </div>
-                </div>
+                </article>
               )
             })}
           </div>
