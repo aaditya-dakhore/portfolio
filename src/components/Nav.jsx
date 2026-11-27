@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react'
-import ResumeModal from './ResumeModal'
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About', coord: '[01]' },
@@ -12,7 +11,6 @@ const NAV_ITEMS = [
 export function Nav({ theme, onToggleTheme }) {
   const [activeSection, setActiveSection] = useState('hero')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [resumeOpen, setResumeOpen] = useState(false)
 
   useEffect(() => {
     const sectionIds = ['hero', 'about', 'projects', 'lab', 'skills', 'contact']
@@ -112,19 +110,20 @@ export function Nav({ theme, onToggleTheme }) {
               )
             })}
 
-            {/* Resume Button in Header */}
-            <button
-              type="button"
-              onClick={() => setResumeOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all hover:scale-105 active:scale-95 ml-1"
+            {/* Resume Link in Header — redirects to softcopy PDF */}
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all hover:scale-105 active:scale-95 ml-1 no-underline"
               style={{
                 fontFamily: 'var(--font-body)',
                 color: 'var(--orange)',
                 backgroundColor: 'var(--orange-dim)',
                 border: '1px solid rgba(249, 87, 56, 0.35)',
               }}
-              aria-label="Open Resume"
-              title="Open Resume"
+              aria-label="Open Resume Softcopy (PDF)"
+              title="Open Resume Softcopy (PDF)"
             >
               <span className="text-[10px] font-mono tracking-tight" style={{ color: 'var(--orange)' }}>
                 [CV]
@@ -133,7 +132,7 @@ export function Nav({ theme, onToggleTheme }) {
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
               </svg>
-            </button>
+            </a>
           </div>
 
           {/* Vertical Divider */}
@@ -240,14 +239,13 @@ export function Nav({ theme, onToggleTheme }) {
               )
             })}
 
-            {/* Mobile Resume Link */}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false)
-                setResumeOpen(true)
-              }}
-              className="flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer mt-1"
+            {/* Mobile Resume Link — redirects to softcopy PDF */}
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer mt-1 no-underline"
               style={{
                 color: 'var(--orange)',
                 backgroundColor: 'var(--orange-dim)',
@@ -256,18 +254,12 @@ export function Nav({ theme, onToggleTheme }) {
             >
               <span>Resume</span>
               <span className="text-xs font-mono" style={{ color: 'var(--orange)' }}>
-                [CV] ↗
+                [PDF] ↗
               </span>
-            </button>
+            </a>
           </div>
         </div>
       )}
-
-      {/* Interactive Resume Modal */}
-      <ResumeModal
-        isOpen={resumeOpen}
-        onClose={() => setResumeOpen(false)}
-      />
     </>
   )
 }
