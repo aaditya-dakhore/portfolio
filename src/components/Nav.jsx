@@ -68,18 +68,23 @@ export function Nav({ theme, onToggleTheme }) {
             WebkitBackdropFilter: 'blur(20px) saturate(180%)'
           }}
         >
-          {/* Brand Monogram */}
+          {/* Brand Pixel Avatar */}
           <a
             href="#hero"
             onClick={(e) => handleNavClick(e, 'hero')}
-            className="flex items-center justify-center font-bold text-sm tracking-wider px-2 py-1 rounded-md transition-colors"
-            style={{
-              fontFamily: 'var(--font-display)',
-              color: 'var(--text)'
-            }}
+            className="flex items-center justify-center p-0.5 rounded-full transition-transform hover:scale-105 active:scale-95"
             aria-label="Aaditya Dakhore Home"
+            title="Aaditya Dakhore"
           >
-            AD<span style={{ color: 'var(--cobalt)' }}>.</span>
+            <img
+              src="/pixel_avatar_favicon.png"
+              alt="Aaditya Dakhore"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border"
+              style={{
+                imageRendering: 'pixelated',
+                borderColor: 'var(--cobalt)'
+              }}
+            />
           </a>
 
           {/* Desktop Nav Links */}

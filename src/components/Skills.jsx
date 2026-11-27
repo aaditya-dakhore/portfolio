@@ -1,4 +1,5 @@
 import React from 'react'
+import CipherReveal from './animations/CipherReveal'
 
 const SKILL_COLUMNS = [
   {
@@ -68,12 +69,12 @@ export function Skills() {
       <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-8 lg:px-12">
         {/* Section label */}
         <div className="flex items-center gap-3 mb-3">
-          <span
+          <CipherReveal
+            text="[04] · SKILLS"
+            speed={30}
             className="font-mono text-xs tracking-widest uppercase font-semibold"
             style={{ color: 'var(--cobalt)' }}
-          >
-            [04] · SKILLS
-          </span>
+          />
           <div className="h-px w-12" style={{ backgroundColor: 'var(--border)' }} />
         </div>
 

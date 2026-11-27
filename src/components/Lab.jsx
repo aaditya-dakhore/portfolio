@@ -1,4 +1,5 @@
 import React from 'react'
+import CipherReveal from './animations/CipherReveal'
 
 export function Lab() {
   const htbModules = [
@@ -13,9 +14,14 @@ export function Lab() {
       <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-8 lg:px-12">
       {/* Overline */}
       <div className="flex items-center gap-3 mb-3">
-        <span className="font-mono text-xs tracking-widest uppercase font-semibold" style={{ color: 'var(--cobalt)' }}>
-          [03] · LAB
-        </span>
+        <CipherReveal
+          text="[03] · LAB"
+          as="span"
+          className="font-mono text-xs tracking-widest uppercase font-semibold"
+          style={{ color: 'var(--cobalt)' }}
+          speed={28}
+          trigger="view"
+        />
         <div className="h-px flex-1 max-w-[80px]" style={{ backgroundColor: 'var(--border)' }} />
       </div>
 

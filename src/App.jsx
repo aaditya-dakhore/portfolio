@@ -111,23 +111,23 @@ export default function App() {
         <Footer />
       </div>
 
-      {/* Floating Terminal Quick Launcher [~] */}
+      {/* Terminal Quick Launcher [~] — Upper Right Corner, Increased Size */}
       <button
         type="button"
         onClick={() => setTerminalOpen(true)}
-        className="fixed bottom-6 right-6 z-30 hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-semibold transition-all hover:scale-105 active:scale-95 shadow-lg backdrop-blur-md cursor-pointer"
+        className="fixed top-6 right-5 sm:right-8 z-40 inline-flex items-center gap-2.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs sm:text-sm font-mono font-bold transition-all hover:scale-105 active:scale-95 shadow-xl backdrop-blur-md cursor-pointer"
         style={{
           backgroundColor: 'var(--surface)',
-          border: '1px solid var(--border)',
+          border: '1.5px solid var(--border)',
           color: 'var(--cobalt)',
         }}
         title="Toggle Interactive Terminal (Press ~)"
         aria-label="Toggle Interactive Terminal"
       >
-        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-        <span>[&gt;_ CLI]</span>
+        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+        <span className="tracking-wide">[&gt;_ CLI]</span>
         <span
-          className="text-[10px] px-1 py-0.2 rounded font-bold"
+          className="text-xs px-2 py-0.5 rounded font-mono font-bold"
           style={{
             backgroundColor: 'var(--surface-raised)',
             color: 'var(--text-muted)',

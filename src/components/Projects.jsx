@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import TuxCardMascot from './TuxCardMascot'
+import CipherReveal from './animations/CipherReveal'
 
 const PROJECTS = [
   {
@@ -110,9 +111,14 @@ export function Projects() {
       <section id="projects" className="py-24 border-t w-full" style={{ borderColor: 'var(--border)' }}>
         <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-8 lg:px-12">
           <div className="flex items-center gap-3 mb-3">
-            <span className="font-mono text-xs tracking-widest uppercase font-semibold" style={{ color: 'var(--cobalt)' }}>
-              [02] · PROJECTS
-            </span>
+            <CipherReveal
+              text="[02] · PROJECTS"
+              as="span"
+              className="font-mono text-xs tracking-widest uppercase font-semibold"
+              style={{ color: 'var(--cobalt)' }}
+              speed={28}
+              trigger="view"
+            />
             <div className="h-px flex-1 max-w-[80px]" style={{ backgroundColor: 'var(--border)' }} />
           </div>
           <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-12" style={{ fontFamily: 'var(--font-display)' }}>
@@ -247,9 +253,14 @@ export function Projects() {
         <div className="w-full flex items-end justify-between border-b pb-6" style={{ borderColor: 'var(--border)' }}>
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <span className="font-mono text-xs tracking-widest uppercase font-semibold" style={{ color: 'var(--cobalt)' }}>
-                [02] · PROJECTS
-              </span>
+              <CipherReveal
+                text="[02] · PROJECTS"
+                as="span"
+                className="font-mono text-xs tracking-widest uppercase font-semibold"
+                style={{ color: 'var(--cobalt)' }}
+                speed={28}
+                trigger="view"
+              />
               <div className="h-px w-12" style={{ backgroundColor: 'var(--border)' }} />
             </div>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>

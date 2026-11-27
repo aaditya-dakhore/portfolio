@@ -1,4 +1,7 @@
 import React from 'react'
+import CipherReveal from './animations/CipherReveal'
+import LetterSwap3D from './animations/LetterSwap3D'
+import GhostType from './animations/GhostType'
 
 export function Hero({ theme }) {
   const isDark = theme === 'dark'
@@ -19,23 +22,37 @@ export function Hero({ theme }) {
               </span>
             </div>
 
-            {/* Massive Display Name in Unbounded */}
+            {/* Massive Display Name in Unbounded with 3D Letter Swap on Hover */}
             <h1
-              className="text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] xl:text-[8.5rem] font-black tracking-tight leading-[0.92] mb-6 select-none"
+              className="text-5xl sm:text-7xl md:text-8xl lg:text-[7.2rem] xl:text-[8.2rem] font-black tracking-tight leading-[0.92] mb-6 select-none"
               style={{ fontFamily: 'var(--font-display)' }}
             >
-              AADITYA
+              <LetterSwap3D text="AADITYA" swapColor="var(--cobalt)" />
               <br />
-              DAKH<span style={{ color: 'var(--orange)' }}>O</span>RE
+              <LetterSwap3D text="DAKHORE" swapColor="var(--orange)" />
             </h1>
 
-            {/* Descriptor */}
-            <p
+            {/* Headline with AI-style Ghost Type completions */}
+            <div
               className="text-lg sm:text-xl md:text-2xl font-normal max-w-2xl mb-10 leading-relaxed"
               style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-body)' }}
             >
-              <strong className="font-semibold" style={{ color: 'var(--text)' }}>B.Tech CSE</strong> · Security Learner · Builder of things that matter.
-            </p>
+              <strong className="font-semibold" style={{ color: 'var(--text)' }}>
+                B.Tech CSE
+              </strong>{' '}
+              ·{' '}
+              <GhostType
+                completions={[
+                  'Security Learner',
+                  'Low-Level Systems Explorer',
+                  'Reverse Engineering & AppSec',
+                  'Builder of things that matter.'
+                ]}
+                typeSpeed={60}
+                holdDelay={2200}
+                className="inline"
+              />
+            </div>
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-4">
@@ -71,16 +88,20 @@ export function Hero({ theme }) {
                 style={{ backgroundColor: 'var(--cobalt)' }}
               />
 
-              {/* Console Header Bar */}
+              {/* Console Header Bar with Cipher Reveal */}
               <div
                 className="flex items-center justify-between pb-3.5 mb-4 border-b text-xs font-mono"
                 style={{ borderColor: 'var(--border)' }}
               >
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="font-semibold tracking-wider" style={{ color: 'var(--cobalt)' }}>
-                    OPERATOR // SYS-01
-                  </span>
+                  <CipherReveal
+                    text="OPERATOR // SYS-01"
+                    speed={25}
+                    delay={100}
+                    className="font-semibold tracking-wider text-[11px]"
+                    style={{ color: 'var(--cobalt)' }}
+                  />
                 </div>
                 <span className="text-[10px] px-2 py-0.5 rounded font-bold tracking-widest uppercase" style={{ backgroundColor: 'var(--cobalt-dim)', color: 'var(--cobalt)', border: '1px solid var(--cobalt-border)' }}>
                   ONLINE
@@ -89,11 +110,11 @@ export function Hero({ theme }) {
 
               {/* Operator Identity Block with Uploaded Avatar */}
               <div className="flex items-center gap-4 mb-5 p-3 rounded-xl" style={{ backgroundColor: 'var(--surface-raised)', border: '1px solid var(--border-subtle)' }}>
-                <div className="relative shrink-0">
+                <div className="relative shrink-0 group">
                   <img
                     src="/pixel_avatar_favicon.png"
                     alt="Aaditya Dakhore Pixel Avatar"
-                    className="w-14 h-14 rounded-lg object-cover"
+                    className="w-14 h-14 rounded-lg object-cover transition-transform duration-300 group-hover:scale-105"
                     style={{
                       imageRendering: 'pixelated',
                       border: '1.5px solid var(--cobalt)'
@@ -106,7 +127,7 @@ export function Hero({ theme }) {
                     Aaditya Dakhore
                   </div>
                   <div className="text-xs font-mono font-medium truncate" style={{ color: 'var(--cobalt)' }}>
-                    Security & Systems Builder
+                    <CipherReveal text="Security & Systems Builder" speed={20} delay={200} />
                   </div>
                   <div className="text-[11px] font-mono mt-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
                     B.Tech CSE '27 · CGPA 7.2
@@ -114,14 +135,14 @@ export function Hero({ theme }) {
                 </div>
               </div>
 
-              {/* Telemetry Metric Quad (2x2) */}
+              {/* Telemetry Metric Quad (2x2) with Cipher Reveal */}
               <div className="grid grid-cols-2 gap-2.5 mb-5 font-mono text-xs">
                 <div className="p-2.5 rounded-lg border" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-subtle)' }}>
                   <div className="text-[10px] uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
                     [01] Discipline
                   </div>
                   <div className="font-semibold text-xs leading-tight" style={{ color: 'var(--text)' }}>
-                    Systems & AppSec
+                    <CipherReveal text="Systems & AppSec" speed={20} delay={300} />
                   </div>
                 </div>
 
@@ -130,7 +151,7 @@ export function Hero({ theme }) {
                     [02] Primary
                   </div>
                   <div className="font-semibold text-xs leading-tight" style={{ color: 'var(--text)' }}>
-                    C / C++ · Python
+                    <CipherReveal text="C / C++ · Python" speed={20} delay={400} />
                   </div>
                 </div>
 
@@ -139,7 +160,7 @@ export function Hero({ theme }) {
                     [03] Track
                   </div>
                   <div className="font-semibold text-xs leading-tight" style={{ color: 'var(--text)' }}>
-                    CCNA · HTB Path
+                    <CipherReveal text="CCNA · HTB Path" speed={20} delay={500} />
                   </div>
                 </div>
 
@@ -148,7 +169,7 @@ export function Hero({ theme }) {
                     [04] Status
                   </div>
                   <div className="font-semibold text-xs leading-tight" style={{ color: 'var(--orange)' }}>
-                    Open to Work →
+                    <CipherReveal text="Open to Work →" speed={20} delay={600} />
                   </div>
                 </div>
               </div>

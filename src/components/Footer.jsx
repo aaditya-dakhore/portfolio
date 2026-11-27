@@ -1,4 +1,5 @@
 import React from 'react'
+import CipherReveal from './animations/CipherReveal'
 
 export function Footer() {
   const scrollToTop = () => {
@@ -15,9 +16,14 @@ export function Footer() {
     >
       <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
         <div style={{ color: 'var(--text-secondary)' }}>
-          <span className="font-semibold" style={{ color: 'var(--text)' }}>
-            Aaditya Dakhore
-          </span>{' '}
+          <CipherReveal
+            text="Aaditya Dakhore"
+            as="span"
+            className="font-semibold"
+            style={{ color: 'var(--text)' }}
+            speed={25}
+            trigger="view"
+          />{' '}
           · 2025 · Engineered with React & WebGL
         </div>
 
