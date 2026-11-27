@@ -1,198 +1,301 @@
 import React, { useEffect, useRef, useState } from 'react'
 
+const MASCOTS = ['tux', 'ferris', 'gnu', 'gopher']
+
+const ANIMATION_TABLE = {
+  STOP: [28, 28],
+  WASH: [25, 28],
+  SCRATCH: [26, 27],
+  YAWN: [29, 29],
+  SLEEP: [30, 31],
+  AWAKE: [0, 0],
+  U_MOVE: [1, 2],
+  D_MOVE: [9, 10],
+  L_MOVE: [13, 14],
+  R_MOVE: [5, 6],
+  UL_MOVE: [15, 16],
+  UR_MOVE: [3, 4],
+  DL_MOVE: [11, 12],
+  DR_MOVE: [7, 8],
+  U_CLAW: [17, 18],
+  D_CLAW: [23, 24],
+  L_CLAW: [21, 22],
+  R_CLAW: [19, 20],
+}
+
+const SPRITE_SIZE = 48
+
 export function TuxCardMascot({ containerRef }) {
-  const mascotRef = useRef(null)
-  const posRef = useRef({
-    x: 80,
-    y: 120,
-    vx: 1.2,
-    vy: 0.9,
-    facing: 1, // 1 for right, -1 for left
-    waddle: 0,
-    isHopping: false,
-    hopProgress: 0,
+  const [mascotIndex, setMascotIndex] = useState(0) // Default to tux (0)
+  const [dialogText, setDialogText] = useState('')
+  const [currentFrame, setCurrentFrame] = useState(28) // Default to frame 28 (standing)
+  const currentMascot = MASCOTS[mascotIndex]
+
+  const imgRef = useRef(null)
+  const elementRef = useRef(null)
+
+  // Internal physics & state
+  const stateRef = useRef({
+    x: 60,
+    y: 100,
+    vx: 0,
+    vy: 0,
+    speed: 3.5,
+    state: 'STOP',
+    tickCount: 0,
+    idleTicks: 0,
+    targetX: 60,
+    targetY: 100,
+    isMouseOver: false,
+    mouseInsideX: null,
+    mouseInsideY: null,
+    clawTicks: 0,
   })
 
-  const [dialogText, setDialogText] = useState('')
-  const [clickCount, setClickCount] = useState(0)
+  // Preload sprites for current mascot
+  useEffect(() => {
+    const preloaded = []
+    for (let i = 0; i < 32; i++) {
+      const img = new Image()
+      const pad = String(i).padStart(2, '0')
+      img.src = `/mascot/${currentMascot}/${pad}.png`
+      preloaded.push(img)
+    }
+  }, [currentMascot])
 
+  // Mouse move / enter / leave listener on container
+  useEffect(() => {
+    const container = containerRef?.current
+    if (!container) return
+
+    const handleMouseEnter = () => {
+      const s = stateRef.current
+      s.isMouseOver = true
+      s.idleTicks = 0
+      s.state = 'AWAKE'
+      setCurrentFrame(0)
+    }
+
+    const handleMouseMove = (e) => {
+      const rect = container.getBoundingClientRect()
+      const s = stateRef.current
+      s.isMouseOver = true
+      s.mouseInsideX = Math.max(10, Math.min(rect.width - SPRITE_SIZE - 10, e.clientX - rect.left - SPRITE_SIZE / 2))
+      s.mouseInsideY = Math.max(10, Math.min(rect.height - SPRITE_SIZE - 10, e.clientY - rect.top - SPRITE_SIZE / 2))
+      s.idleTicks = 0
+    }
+
+    const handleMouseLeave = () => {
+      const s = stateRef.current
+      s.isMouseOver = false
+      s.mouseInsideX = null
+      s.mouseInsideY = null
+    }
+
+    container.addEventListener('mouseenter', handleMouseEnter)
+    container.addEventListener('mousemove', handleMouseMove)
+    container.addEventListener('mouseleave', handleMouseLeave)
+
+    return () => {
+      container.removeEventListener('mouseenter', handleMouseEnter)
+      container.removeEventListener('mousemove', handleMouseMove)
+      container.removeEventListener('mouseleave', handleMouseLeave)
+    }
+  }, [containerRef])
+
+  // Core Neko Physics Loop matching tux-pet-js logic
   useEffect(() => {
     let animId
     let lastTime = performance.now()
-    let waddleStep = 0
+    let frameStep = 0
 
-    const updatePhysics = (time) => {
-      const dt = Math.min((time - lastTime) / 16.667, 2.0)
-      lastTime = time
+    const loop = (now) => {
+      const dt = Math.min((now - lastTime) / 16.667, 2.0)
+      lastTime = now
 
       const container = containerRef?.current
       if (!container) {
-        animId = requestAnimationFrame(updatePhysics)
+        animId = requestAnimationFrame(loop)
         return
       }
 
       const rect = container.getBoundingClientRect()
-      const mascotWidth = 46
-      const mascotHeight = 52
-      const minX = 12
-      const maxX = Math.max(minX, rect.width - mascotWidth - 12)
-      const minY = 12
-      const maxY = Math.max(minY, rect.height - mascotHeight - 12)
+      const minX = 8
+      const maxX = Math.max(minX, rect.width - SPRITE_SIZE - 8)
+      const minY = 8
+      const maxY = Math.max(minY, rect.height - SPRITE_SIZE - 8)
 
-      const p = posRef.current
+      const s = stateRef.current
+      s.tickCount += dt
 
-      // Update position
-      p.x += p.vx * dt
-      p.y += p.vy * dt
-
-      // Boundary check X
-      if (p.x <= minX) {
-        p.x = minX
-        p.vx = Math.abs(p.vx)
-        p.facing = 1
-      } else if (p.x >= maxX) {
-        p.x = maxX
-        p.vx = -Math.abs(p.vx)
-        p.facing = -1
-      }
-
-      // Boundary check Y
-      if (p.y <= minY) {
-        p.y = minY
-        p.vy = Math.abs(p.vy)
-      } else if (p.y >= maxY) {
-        p.y = maxY
-        p.vy = -Math.abs(p.vy)
-      }
-
-      // Waddle oscillation
-      waddleStep += 0.15 * dt
-      p.waddle = Math.sin(waddleStep) * 8
-
-      // Hop physics if clicked
-      let hopOffsetY = 0
-      if (p.isHopping) {
-        p.hopProgress += 0.08 * dt
-        if (p.hopProgress >= Math.PI) {
-          p.isHopping = false
-          p.hopProgress = 0
-        } else {
-          hopOffsetY = -Math.sin(p.hopProgress) * 22
+      // Wall claw cooldown
+      if (s.clawTicks > 0) {
+        s.clawTicks -= dt
+        if (s.clawTicks <= 0) {
+          s.state = 'STOP'
         }
       }
 
-      // Apply to DOM directly for 60fps smoothness without React re-render overhead
-      if (mascotRef.current) {
-        const currentY = p.y + hopOffsetY
-        mascotRef.current.style.transform = `translate3d(${p.x}px, ${currentY}px, 0) scaleX(${p.facing}) rotate(${p.waddle}deg)`
+      // Determine Target
+      if (s.isMouseOver && s.mouseInsideX !== null) {
+        s.targetX = s.mouseInsideX
+        s.targetY = s.mouseInsideY
+      } else if (s.state === 'STOP' && s.idleTicks > 240 && Math.random() < 0.015) {
+        // Random wandering inside the card
+        s.targetX = minX + Math.random() * (maxX - minX)
+        s.targetY = minY + Math.random() * (maxY - minY)
+        s.state = 'R_MOVE'
       }
 
-      animId = requestAnimationFrame(updatePhysics)
+      const dx = s.targetX - s.x
+      const dy = s.targetY - s.y
+      const dist = Math.sqrt(dx * dx + dy * dy)
+
+      if (dist > 14 && s.clawTicks <= 0) {
+        // Move towards target
+        const speed = s.speed * dt
+        s.vx = (dx / dist) * speed
+        s.vy = (dy / dist) * speed
+
+        s.x += s.vx
+        s.y += s.vy
+        s.idleTicks = 0
+
+        // Determine 8-directional movement state
+        const angle = Math.atan2(dy, dx) * (180 / Math.PI)
+        if (angle >= -22.5 && angle < 22.5) s.state = 'R_MOVE'
+        else if (angle >= 22.5 && angle < 67.5) s.state = 'DR_MOVE'
+        else if (angle >= 67.5 && angle < 112.5) s.state = 'D_MOVE'
+        else if (angle >= 112.5 && angle < 157.5) s.state = 'DL_MOVE'
+        else if (angle >= -67.5 && angle < -22.5) s.state = 'UR_MOVE'
+        else if (angle >= -112.5 && angle < -67.5) s.state = 'U_MOVE'
+        else if (angle >= -157.5 && angle < -112.5) s.state = 'UL_MOVE'
+        else s.state = 'L_MOVE'
+
+        // Check boundaries & trigger authentic wall clawing animations
+        if (s.x <= minX) {
+          s.x = minX
+          s.state = 'L_CLAW'
+          s.clawTicks = 20
+          s.targetX = minX + 50
+        } else if (s.x >= maxX) {
+          s.x = maxX
+          s.state = 'R_CLAW'
+          s.clawTicks = 20
+          s.targetX = maxX - 50
+        }
+
+        if (s.y <= minY) {
+          s.y = minY
+          s.state = 'U_CLAW'
+          s.clawTicks = 20
+          s.targetY = minY + 50
+        } else if (s.y >= maxY) {
+          s.y = maxY
+          s.state = 'D_CLAW'
+          s.clawTicks = 20
+          s.targetY = maxY - 50
+        }
+      } else if (s.clawTicks <= 0) {
+        // Idle behavior tree (WASH -> SCRATCH -> YAWN -> SLEEP)
+        s.idleTicks += dt
+        if (s.idleTicks < 40) {
+          s.state = 'STOP'
+        } else if (s.idleTicks < 100) {
+          s.state = 'WASH'
+        } else if (s.idleTicks < 180) {
+          s.state = 'SCRATCH'
+        } else if (s.idleTicks < 260) {
+          s.state = 'YAWN'
+        } else {
+          s.state = 'SLEEP'
+        }
+      }
+
+      // Hard clamp bounds
+      s.x = Math.max(minX, Math.min(maxX, s.x))
+      s.y = Math.max(minY, Math.min(maxY, s.y))
+
+      // Frame selection from ANIMATION_TABLE
+      frameStep += 0.12 * dt
+      const animFrames = ANIMATION_TABLE[s.state] || [28, 28]
+      const frameIndex = animFrames[Math.floor(frameStep) % animFrames.length]
+      setCurrentFrame(frameIndex)
+
+      // Direct transform update
+      if (elementRef.current) {
+        elementRef.current.style.transform = `translate3d(${s.x}px, ${s.y}px, 0)`
+      }
+
+      animId = requestAnimationFrame(loop)
     }
 
-    animId = requestAnimationFrame(updatePhysics)
-
+    animId = requestAnimationFrame(loop)
     return () => cancelAnimationFrame(animId)
   }, [containerRef])
 
   const handleClick = (e) => {
     e.stopPropagation()
-    const p = posRef.current
-    p.isHopping = true
-    p.hopProgress = 0
-    // Change velocity randomly
-    p.vx = (Math.random() > 0.5 ? 1 : -1) * (1.2 + Math.random() * 0.8)
-    p.facing = p.vx > 0 ? 1 : -1
+    // Cycle mascot on click
+    const nextIdx = (mascotIndex + 1) % MASCOTS.length
+    setMascotIndex(nextIdx)
 
-    const quotes = [
-      '🐧 tux-pet-js!',
-      'waddle waddle...',
-      'chmod +x tux',
-      'I live in this card!',
-      'physics bounds: OK'
-    ]
-    setDialogText(quotes[clickCount % quotes.length])
-    setClickCount((prev) => prev + 1)
+    const nextMascotName = MASCOTS[nextIdx]
+    const labels = {
+      tux: '🐧 Tux the Penguin (Linux)',
+      ferris: '🦀 Ferris the Crab (Rust)',
+      gnu: '🦬 GNU Mascot (FSF)',
+      gopher: '🐹 Go Gopher (Golang)',
+    }
+
+    setDialogText(labels[nextMascotName] || nextMascotName)
+    stateRef.current.state = 'AWAKE'
+    stateRef.current.idleTicks = 0
 
     setTimeout(() => {
       setDialogText('')
-    }, 2200)
+    }, 2400)
   }
+
+  const paddedFrame = String(currentFrame).padStart(2, '0')
+  const spriteSrc = `/mascot/${currentMascot}/${paddedFrame}.png`
 
   return (
     <div
-      ref={mascotRef}
+      ref={elementRef}
       onClick={handleClick}
       className="absolute top-0 left-0 z-20 cursor-pointer select-none will-change-transform"
       style={{
-        width: '46px',
-        height: '52px',
-        filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.18))',
+        width: `${SPRITE_SIZE}px`,
+        height: `${SPRITE_SIZE}px`,
+        filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.14))',
       }}
-      title="Click me! Tux Desktop Mascot"
+      title="Click to toggle mascot! Authentic tux-pet-js engine"
     >
-      {/* Speech bubble if clicked */}
+      {/* Speech bubble indicator */}
       {dialogText && (
         <div
-          className="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded text-[10px] font-mono font-bold shadow-md animate-bounce"
+          className="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded text-[10px] font-mono font-bold shadow-lg animate-bounce"
           style={{
             backgroundColor: 'var(--cobalt)',
             color: '#ffffff',
             border: '1px solid var(--cobalt-border)',
-            transform: 'scaleX(1)', // Keep text readable even when mascot is flipped
           }}
         >
           {dialogText}
         </div>
       )}
 
-      {/* High-quality Tux Mascot Vector */}
-      <svg
-        width="46"
-        height="52"
-        viewBox="0 0 100 115"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {/* Feet */}
-        <ellipse cx="32" cy="106" rx="16" ry="7" fill="#F59E0B" />
-        <ellipse cx="68" cy="106" rx="16" ry="7" fill="#F59E0B" />
-
-        {/* Outer Body / Head */}
-        <path
-          d="M50 4C30 4 22 22 22 46C22 62 12 76 12 90C12 104 28 108 50 108C72 108 88 104 88 90C88 76 78 62 78 46C78 22 70 4 50 4Z"
-          fill="#1E293B"
-        />
-
-        {/* Flippers */}
-        <path
-          d="M18 52C8 60 4 72 8 82C10 86 16 84 18 78C20 72 22 62 24 56L18 52Z"
-          fill="#0F172A"
-        />
-        <path
-          d="M82 52C92 60 96 72 92 82C90 86 84 84 82 78C80 72 78 62 76 56L82 52Z"
-          fill="#0F172A"
-        />
-
-        {/* White Belly */}
-        <ellipse cx="50" cy="72" rx="26" ry="30" fill="#F8FAFC" />
-
-        {/* Eyes White */}
-        <ellipse cx="40" cy="34" rx="8" ry="11" fill="#FFFFFF" />
-        <ellipse cx="60" cy="34" rx="8" ry="11" fill="#FFFFFF" />
-
-        {/* Pupils */}
-        <circle cx="43" cy="34" r="4.5" fill="#0F172A" />
-        <circle cx="63" cy="34" r="4.5" fill="#0F172A" />
-        <circle cx="44.5" cy="32.5" r="1.5" fill="#FFFFFF" />
-        <circle cx="64.5" cy="32.5" r="1.5" fill="#FFFFFF" />
-
-        {/* Beak */}
-        <path
-          d="M38 46C38 46 50 54 62 46C62 52 56 60 50 60C44 60 38 52 38 46Z"
-          fill="#F59E0B"
-        />
-      </svg>
+      {/* Authentic tux-pet-js Pixel Art Sprite */}
+      <img
+        ref={imgRef}
+        src={spriteSrc}
+        alt={`${currentMascot} mascot`}
+        className="w-full h-full object-contain pointer-events-none"
+        style={{
+          imageRendering: 'pixelated',
+        }}
+      />
     </div>
   )
 }

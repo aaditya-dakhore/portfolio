@@ -51,26 +51,26 @@
   --canvas: #faf9f6;
   --surface: #ffffff;
   --surface-raised: #f3f1ec;
-  --border: #e5e2db;
-  --border-subtle: #edeae3;
+  --border: #c4bcae;
+  --border-subtle: #dbd4c8;
   --text: #0a0a0a;
   --text-secondary: #6b6560;
-  --text-muted: #9e9891;
+  --text-muted: #8c867e;
   --cobalt: #1d4ed8;
   --cobalt-bright: #2563eb;
   --cobalt-dim: rgba(29, 78, 216, 0.08);
-  --cobalt-border: rgba(29, 78, 216, 0.30);
+  --cobalt-border: rgba(29, 78, 216, 0.35);
   --orange: #f95738;
   --orange-dim: rgba(249, 87, 56, 0.10);
-  --grid-line: #d8d4cc;
-  --glass-bg: rgba(250, 249, 246, 0.85);
-  --glass-border: rgba(10, 10, 10, 0.08);
+  --grid-line: #d0cbc2;
+  --glass-bg: rgba(250, 249, 246, 0.88);
+  --glass-border: rgba(10, 10, 10, 0.14);
   --glass-shadow: 0 12px 36px rgba(10, 10, 10, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --terminal-bg: #f2ede4;
   --terminal-bar: #e5dfd3;
-  --terminal-border: #d8d1c2;
+  --terminal-border: #c4bcae;
   --terminal-text: #0a0a0a;
-  --rail-track: #e5e2db;
+  --rail-track: #d8d2c6;
   --rail-fill: #1d4ed8;
   --pacman-fill: #1d4ed8;
 }
@@ -149,12 +149,22 @@ body {
   background-size: 44px 44px;
 }
 
-/* Card hover animation utility */
+/* Card hover animation utility & prominent constructivist borders */
 .construct-card {
   transition: transform var(--dur-base) var(--ease-out),
               box-shadow var(--dur-base) var(--ease-out),
               border-color var(--dur-base) var(--ease-out),
               background-color var(--dur-base) var(--ease-out);
+}
+
+[data-theme="light"] .construct-card {
+  border-color: #c4bcae;
+  box-shadow: 0 4px 20px rgba(10, 10, 10, 0.05), 0 1px 3px rgba(10, 10, 10, 0.04);
+}
+
+[data-theme="light"] .construct-card:hover {
+  border-color: #9e9382;
+  box-shadow: 0 10px 30px rgba(10, 10, 10, 0.09), 0 2px 6px rgba(10, 10, 10, 0.05);
 }
 
 /* Primary CTA Button (WCAG contrast compliant: dark text #0a0a0a on orange #f95738) */
