@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
+import TuxCardMascot from './TuxCardMascot'
 
 const PROJECTS = [
   {
@@ -51,6 +52,8 @@ const PROJECTS = [
 export function Projects() {
   const containerRef = useRef(null)
   const trackRef = useRef(null)
+  const tuxCardRef = useRef(null)
+  const mobileTuxCardRef = useRef(null)
   const [scrollFraction, setScrollFraction] = useState(0)
   const [isMobileOrReduced, setIsMobileOrReduced] = useState(false)
 
@@ -117,15 +120,20 @@ export function Projects() {
         </h2>
 
         <div className="space-y-6">
-          {PROJECTS.map((project) => (
-            <div
-              key={project.num}
-              className="p-6 rounded-2xl construct-card relative overflow-hidden"
-              style={{
-                backgroundColor: 'var(--surface)',
-                border: '1px solid var(--border)'
-              }}
-            >
+          {PROJECTS.map((project) => {
+            const isTux = project.title === 'tux-pet-js'
+            return (
+              <div
+                key={project.num}
+                ref={isTux ? mobileTuxCardRef : null}
+                className="p-6 rounded-2xl construct-card relative overflow-hidden"
+                style={{
+                  backgroundColor: 'var(--surface)',
+                  border: '1px solid var(--border)'
+                }}
+              >
+                {/* Mobile Tux Mascot if tux-pet-js */}
+                {isTux && <TuxCardMascot containerRef={mobileTuxCardRef} />}
               <div className="flex items-center justify-between mb-4">
                 <span className="text-2xl font-black" style={{ fontFamily: 'var(--font-display)', color: 'var(--cobalt)' }}>
                   {project.num}
@@ -182,7 +190,8 @@ export function Projects() {
                 )}
               </div>
             </div>
-          ))}
+          )
+        })}
         </div>
         </div>
       </section>
@@ -229,7 +238,7 @@ export function Projects() {
             <span className="text-2xl font-bold" style={{ color: 'var(--cobalt)' }}>
               {PROJECTS[activeIndex].num}
             </span>
-            <span className="text-base text-gray-400"> / 0{totalCards}</span>
+            <span className="text-base text-gray-400"> /N</span>
             <div className="text-[10px] uppercase tracking-widest mt-0.5" style={{ color: 'var(--text-muted)' }}>
               Horizontal Archive
             </div>
@@ -247,9 +256,11 @@ export function Projects() {
           >
             {PROJECTS.map((project, idx) => {
               const isCurrent = idx === activeIndex
+              const isTux = project.title === 'tux-pet-js'
               return (
                 <div
                   key={project.num}
+                  ref={isTux ? tuxCardRef : null}
                   className="rounded-2xl p-8 flex flex-col justify-between flex-shrink-0 transition-all duration-300 construct-card relative overflow-hidden"
                   style={{
                     width: `${cardWidth}px`,
@@ -259,6 +270,9 @@ export function Projects() {
                     boxShadow: isCurrent ? '0 16px 40px rgba(0,0,0,0.08)' : 'none'
                   }}
                 >
+                  {/* Interactive Tux Mascot bounded inside this card */}
+                  {isTux && <TuxCardMascot containerRef={tuxCardRef} />}
+
                   {/* Top line accent */}
                   <div
                     className="absolute top-0 left-0 right-0 h-1 transition-all duration-300"

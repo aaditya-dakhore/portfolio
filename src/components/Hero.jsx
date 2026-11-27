@@ -11,20 +11,11 @@ export function Hero({ theme }) {
           
           {/* Left Column: Headline, Bio, Actions */}
           <div className="flex flex-col">
-            {/* Overline Coordinate Badge */}
-            <div className="inline-flex items-center gap-3 mb-6">
-              <span
-                className="px-3 py-1 text-xs font-mono font-bold tracking-widest uppercase rounded-xs"
-                style={{
-                  backgroundColor: 'var(--cobalt-dim)',
-                  color: 'var(--cobalt)',
-                  border: '1px solid var(--cobalt-border)'
-                }}
-              >
-                [ PORTFOLIO · 2025 ]
-              </span>
-              <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
-                · Nagpur, Maharashtra, India
+            {/* Location Coordinate */}
+            <div className="inline-flex items-center gap-2 mb-6">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-xs font-mono font-medium tracking-wide" style={{ color: 'var(--text-secondary)' }}>
+                Nagpur, Maharashtra, India
               </span>
             </div>
 
@@ -64,75 +55,124 @@ export function Hero({ theme }) {
             </div>
           </div>
 
-          {/* Right Column: Concept 02 Technical Blueprint Spec Block */}
-          <div className="w-full sm:w-[320px] lg:w-[340px] shrink-0 self-center">
+          {/* Right Column: Operator Telemetry Console (SYS-01) */}
+          <div className="w-full sm:w-[340px] lg:w-[360px] shrink-0 self-center">
             <div
-              className="relative p-6 sm:p-7 rounded-sm construct-card"
+              className="relative p-5 sm:p-6 rounded-2xl construct-card overflow-hidden"
               style={{
                 backgroundColor: 'var(--surface)',
                 border: '1px solid var(--border)',
-                boxShadow: isDark ? '0 12px 36px rgba(0,0,0,0.4)' : '0 8px 24px rgba(10,10,10,0.06)'
+                boxShadow: isDark ? '0 16px 40px rgba(0,0,0,0.45)' : '0 12px 32px rgba(10,10,10,0.06)'
               }}
             >
-              {/* Left cobalt bar */}
+              {/* Top Accent Cobalt Bar */}
               <div
-                className="absolute top-0 left-0 w-1 h-full"
+                className="absolute top-0 left-0 right-0 h-1"
                 style={{ backgroundColor: 'var(--cobalt)' }}
               />
 
-              {/* Top datasheet tag badge */}
+              {/* Console Header Bar */}
               <div
-                className="absolute -top-2.5 left-5 px-2 py-0.5 text-[10px] font-mono tracking-widest uppercase font-semibold"
-                style={{
-                  backgroundColor: 'var(--surface)',
-                  color: 'var(--text-muted)',
-                  border: '1px solid var(--border)'
-                }}
+                className="flex items-center justify-between pb-3.5 mb-4 border-b text-xs font-mono"
+                style={{ borderColor: 'var(--border)' }}
               >
-                TECHNICAL DATA SHEET
-              </div>
-
-              {/* Spec Rows */}
-              <div className="space-y-3.5 pt-1">
-                <div className="flex justify-between items-center text-xs font-mono pb-2.5 border-b" style={{ borderColor: 'var(--border)' }}>
-                  <span className="text-[11px] tracking-wider uppercase" style={{ color: 'var(--text-muted)' }}>Location</span>
-                  <span className="font-semibold" style={{ color: 'var(--text)' }}>Maharashtra, IN</span>
-                </div>
-
-                <div className="flex justify-between items-center text-xs font-mono pb-2.5 border-b" style={{ borderColor: 'var(--border)' }}>
-                  <span className="text-[11px] tracking-wider uppercase" style={{ color: 'var(--text-muted)' }}>Status</span>
-                  <span className="font-semibold flex items-center gap-1.5" style={{ color: 'var(--cobalt)' }}>
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    Studying
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="font-semibold tracking-wider" style={{ color: 'var(--cobalt)' }}>
+                    OPERATOR // SYS-01
                   </span>
                 </div>
+                <span className="text-[10px] px-2 py-0.5 rounded font-bold tracking-widest uppercase" style={{ backgroundColor: 'var(--cobalt-dim)', color: 'var(--cobalt)', border: '1px solid var(--cobalt-border)' }}>
+                  ONLINE
+                </span>
+              </div>
 
-                <div className="flex justify-between items-center text-xs font-mono pb-2.5 border-b" style={{ borderColor: 'var(--border)' }}>
-                  <span className="text-[11px] tracking-wider uppercase" style={{ color: 'var(--text-muted)' }}>Degree</span>
-                  <span className="font-semibold" style={{ color: 'var(--text)' }}>B.Tech CSE</span>
+              {/* Operator Identity Block with Uploaded Avatar */}
+              <div className="flex items-center gap-4 mb-5 p-3 rounded-xl" style={{ backgroundColor: 'var(--surface-raised)', border: '1px solid var(--border-subtle)' }}>
+                <div className="relative shrink-0">
+                  <img
+                    src="/pixel_avatar_favicon.png"
+                    alt="Aaditya Dakhore Pixel Avatar"
+                    className="w-14 h-14 rounded-lg object-cover"
+                    style={{
+                      imageRendering: 'pixelated',
+                      border: '1.5px solid var(--cobalt)'
+                    }}
+                  />
+                  <span className="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 border-2" style={{ borderColor: 'var(--surface)' }} />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-bold tracking-tight truncate" style={{ fontFamily: 'var(--font-display)', color: 'var(--text)' }}>
+                    Aaditya Dakhore
+                  </div>
+                  <div className="text-xs font-mono font-medium truncate" style={{ color: 'var(--cobalt)' }}>
+                    Security & Systems Builder
+                  </div>
+                  <div className="text-[11px] font-mono mt-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
+                    B.Tech CSE '27 · CGPA 7.2
+                  </div>
+                </div>
+              </div>
+
+              {/* Telemetry Metric Quad (2x2) */}
+              <div className="grid grid-cols-2 gap-2.5 mb-5 font-mono text-xs">
+                <div className="p-2.5 rounded-lg border" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-subtle)' }}>
+                  <div className="text-[10px] uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
+                    [01] Discipline
+                  </div>
+                  <div className="font-semibold text-xs leading-tight" style={{ color: 'var(--text)' }}>
+                    Systems & AppSec
+                  </div>
                 </div>
 
-                <div className="flex justify-between items-center text-xs font-mono pb-2.5 border-b" style={{ borderColor: 'var(--border)' }}>
-                  <span className="text-[11px] tracking-wider uppercase" style={{ color: 'var(--text-muted)' }}>University</span>
-                  <span className="font-semibold" style={{ color: 'var(--text)' }}>TMU · 2024–2027</span>
+                <div className="p-2.5 rounded-lg border" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-subtle)' }}>
+                  <div className="text-[10px] uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
+                    [02] Primary
+                  </div>
+                  <div className="font-semibold text-xs leading-tight" style={{ color: 'var(--text)' }}>
+                    C / C++ · Python
+                  </div>
                 </div>
 
-                <div className="flex justify-between items-center text-xs font-mono pb-2.5 border-b" style={{ borderColor: 'var(--border)' }}>
-                  <span className="text-[11px] tracking-wider uppercase" style={{ color: 'var(--text-muted)' }}>CGPA</span>
-                  <span className="font-semibold" style={{ color: 'var(--text)' }}>7.2 / 10.0</span>
+                <div className="p-2.5 rounded-lg border" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-subtle)' }}>
+                  <div className="text-[10px] uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
+                    [03] Track
+                  </div>
+                  <div className="font-semibold text-xs leading-tight" style={{ color: 'var(--text)' }}>
+                    CCNA · HTB Path
+                  </div>
                 </div>
 
-                <div className="flex justify-between items-center text-xs font-mono pb-2.5 border-b" style={{ borderColor: 'var(--border)' }}>
-                  <span className="text-[11px] tracking-wider uppercase" style={{ color: 'var(--text-muted)' }}>Focus</span>
-                  <span className="font-semibold" style={{ color: 'var(--cobalt)' }}>Security + Eng</span>
+                <div className="p-2.5 rounded-lg border" style={{ backgroundColor: 'var(--surface)', borderColor: 'rgba(249, 87, 56, 0.35)' }}>
+                  <div className="text-[10px] uppercase tracking-wider mb-1" style={{ color: 'var(--orange)' }}>
+                    [04] Status
+                  </div>
+                  <div className="font-semibold text-xs leading-tight" style={{ color: 'var(--orange)' }}>
+                    Open to Work →
+                  </div>
                 </div>
+              </div>
 
-                <div className="flex justify-between items-center text-xs font-mono pt-0.5">
-                  <span className="text-[11px] tracking-wider uppercase" style={{ color: 'var(--text-muted)' }}>Available</span>
-                  <a href="#contact" className="font-bold hover:underline flex items-center gap-1" style={{ color: 'var(--orange)' }}>
-                    YES →
-                  </a>
-                </div>
+              {/* Bottom Quick Commands Bar */}
+              <div className="flex items-center justify-between pt-3 border-t text-xs font-mono" style={{ borderColor: 'var(--border)' }}>
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline flex items-center gap-1 font-semibold"
+                  style={{ color: 'var(--cobalt)' }}
+                >
+                  <span>&gt; cat resume.pdf</span>
+                  <span>↗</span>
+                </a>
+                <a
+                  href="#contact"
+                  className="hover:underline flex items-center gap-1 font-semibold"
+                  style={{ color: 'var(--orange)' }}
+                >
+                  <span>&gt; ping contact</span>
+                  <span>→</span>
+                </a>
               </div>
             </div>
           </div>
@@ -143,21 +183,15 @@ export function Hero({ theme }) {
       {/* Footer Spec Strip — 1400px bounded */}
       <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-8 lg:px-12 mt-auto">
         <div
-          className="pt-5 pb-1 border-t flex flex-wrap items-center justify-between gap-4 text-xs font-mono"
+          className="pt-5 pb-1 border-t flex items-center justify-between text-xs font-mono"
           style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
         >
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span>B.Tech CSE</span>
-            <span>·</span>
-            <span>CCNA: ITN</span>
-            <span>·</span>
-            <span>HTB Analyst Path</span>
-            <span>·</span>
-            <span style={{ color: 'var(--cobalt)' }}>tux-pet-js 🐧</span>
-          </div>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Available for Internships</span>
+            <span className="font-medium" style={{ color: 'var(--text-secondary)' }}>Available for Internships & Engineering Roles</span>
+          </div>
+          <div className="text-[11px] font-mono tracking-widest uppercase font-semibold" style={{ color: 'var(--cobalt)' }}>
+            [SYS · ACTIVE]
           </div>
         </div>
       </div>

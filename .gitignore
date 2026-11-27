@@ -35,3 +35,6 @@ Thumbs.db
 test_*.js
 test_*.cjs
 test_*.mjs
+
+# Root image uploads (copied to public/)
+/pixel_avatar_favicon.png
