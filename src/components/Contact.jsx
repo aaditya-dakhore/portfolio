@@ -5,7 +5,7 @@ export function Contact() {
   const [copied, setCopied] = useState(false)
   const [formStatus, setFormStatus] = useState('idle') // 'idle' | 'sending' | 'success' | 'error'
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
-  const email = 'aadidakhore17@gmail.com'
+  const email = 'aaditya.dakhore.work@gmail.com'
 
   const copyEmail = () => {
     navigator.clipboard.writeText(email)
@@ -130,24 +130,11 @@ export function Contact() {
                 </div>
               </div>
 
-              {/* Details / Socials Quad */}
+              {/* Details / Socials */}
               <div
-                className="pt-8 border-t grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm"
+                className="pt-8 border-t grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm"
                 style={{ borderColor: 'var(--border-subtle)' }}
               >
-                <div>
-                  <span className="block text-xs font-mono uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
-                    Phone
-                  </span>
-                  <a
-                    href="tel:+919766871022"
-                    className="font-medium hover:underline"
-                    style={{ color: 'var(--text)' }}
-                  >
-                    +91 97668 71022
-                  </a>
-                </div>
-
                 <div>
                   <span className="block text-xs font-mono uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
                     Location
@@ -213,7 +200,7 @@ export function Contact() {
                     Transmission Dispatched
                   </h3>
                   <p className="text-xs mb-6 max-w-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                    Your message has been routed to aadidakhore17@gmail.com. I’ll get back to you shortly.
+                    Your message has been routed to {email}. I’ll get back to you shortly.
                   </p>
                   <button
                     type="button"

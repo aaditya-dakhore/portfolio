@@ -5,7 +5,6 @@ export function About() {
   const specs = [
     { label: 'Status', value: 'B.Tech CSE Student (2024–2027)' },
     { label: 'Institution', value: 'Teerthankar Mahaveer University' },
-    { label: 'CGPA', value: '7.2 / 10' },
     { label: 'Focus Area', value: 'Security Analysis & Backend Systems' },
     { label: 'Diploma', value: 'Computer Eng., GP Murtizapur (Distinction)' },
     { label: 'Location', value: 'Nagpur, Maharashtra, India' },
@@ -93,9 +92,6 @@ export function About() {
                   <span className="text-xs font-mono font-medium px-2 py-0.5 rounded" style={{ backgroundColor: 'var(--cobalt-dim)', color: 'var(--cobalt)' }}>
                     2024–2027
                   </span>
-                  <div className="text-xs font-mono mt-1 font-semibold" style={{ color: 'var(--text)' }}>
-                    CGPA: 7.2
-                  </div>
                 </div>
               </div>
             </div>
@@ -187,9 +183,6 @@ export function About() {
             <div className="flex items-center justify-between pb-4 mb-4 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
               <span className="text-xs font-mono font-bold tracking-widest uppercase" style={{ color: 'var(--cobalt)' }}>
                 SPEC // SPECIFICATION SHEET
-              </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded" style={{ backgroundColor: 'var(--surface-raised)', color: 'var(--text-muted)' }}>
-                VERIFIED · 2025
               </span>
             </div>
 
