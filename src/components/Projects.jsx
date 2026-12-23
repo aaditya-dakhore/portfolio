@@ -23,11 +23,11 @@ const PROJECTS = [
   },
   {
     num: '03',
-    title: 'Smart Food Shopping App',
-    category: 'Android & IoT Security',
-    description: 'Collaborative capstone system combining native Android mobile architecture with IoT hardware authentication for encrypted, tamper-evident parcel pickup and contactless locker unlocking.',
-    tags: ['Android', 'Java', 'IoT', 'Hardware Auth', 'Firebase', 'REST'],
-    github: null,
+    title: 'enterprise-network-project',
+    category: 'Network Architecture & Security',
+    description: 'Segmented multi-branch enterprise network (HQ + 2 branches, ~100 users) built in Cisco Packet Tracer. Configured 5 VLANs with router-on-a-stick, VLSM IPv4/IPv6 addressing, static/default routing, DHCP, SSH-only hardened access, port security, and extended ACLs.',
+    tags: ['Cisco Packet Tracer', 'VLANs', 'VLSM', 'IPv4/IPv6', 'Extended ACLs', 'SSH', 'Port Security'],
+    github: 'https://github.com/aaditya-dakhore/enterprise-network-project',
     live: null
   },
   {

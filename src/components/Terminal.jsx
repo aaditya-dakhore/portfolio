@@ -183,7 +183,7 @@ export function Terminal({ isOpen = true, onClose, onToggleTheme, initialMode = 
         output = `Featured Works:
   [01] TrueCheck-backend    - Python/Flask/Groq AI food analysis engine
   [02] tux-pet-js           - Desktop companion mascot in JS/C++ (with active card physics)
-  [03] Smart Food Shopping  - Android/IoT contactless authentication
+  [03] enterprise-network   - Multi-branch Cisco Packet Tracer network with VLANs & ACLs
   [04] habitquest           - RPG gamified productivity with SQLite
   [N]  many more...         - github.com/aaditya-dakhore?tab=repositories`
         break
