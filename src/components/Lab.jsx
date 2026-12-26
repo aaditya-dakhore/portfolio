@@ -5,38 +5,38 @@ const COMPLETED_MODULES = [
   {
     num: '01',
     name: 'Introduction to Information Security',
-    cmd: '$ whoami && id && cat /etc/passwd | grep -v nologin',
-    out: 'uid=1000(aaditya) · CIA triad, risk surface, privilege boundaries'
+    note: 'Mapped common attack surfaces and basic risk controls across user accounts and exposed services.',
+    cmd: 'id && cat /etc/passwd'
   },
   {
     num: '02',
     name: 'Network Foundations',
-    cmd: '$ ip -br addr && arp -n',
-    out: 'eth0 UP 192.168.100.12/24 · OSI L1–L4, MAC/ARP, subnetting'
+    note: 'Practiced IPv4 subnetting by hand and traced how frames resolve from MAC addresses up to Layer 3.',
+    cmd: 'ip -br addr && arp -n'
   },
   {
     num: '03',
     name: 'Introduction to Networking',
-    cmd: '$ ss -tulnp && traceroute -n 10.10.0.1',
-    out: 'TCP/UDP sockets, routing hops, DNS & ICMP path verification'
+    note: 'Checked listening TCP/UDP sockets and followed packet hops with traceroute when debugging unreachable hosts.',
+    cmd: 'ss -tulnp'
   },
   {
     num: '04',
     name: 'Linux Fundamentals',
-    cmd: '$ chmod 600 ~/.ssh/id_ed25519 && systemctl is-active sshd',
-    out: 'active · filesystem permissions, systemd units, journalctl logs'
+    note: 'Fixed SSH key permission errors (0600 on ~/.ssh), managed units with systemctl, and read service logs.',
+    cmd: 'systemctl status sshd'
   },
   {
     num: '05',
     name: 'Introduction to Bash Scripting',
-    cmd: '$ for ip in $(cat hosts.txt); do ping -c 1 -W 1 $ip; done',
-    out: 'loops, pipes, grep/awk/sed parsing, exit-code checks'
+    note: 'Wrote small loops to sweep lab subnets and filter host output with grep and awk.',
+    cmd: 'while read -r ip; do ping -c1 -W1 "$ip"; done < hosts.txt'
   },
   {
     num: '06',
     name: 'Windows Fundamentals',
-    cmd: 'PS> Get-LocalUser | Select Name,Enabled; icacls C:\\inetpub',
-    out: 'NTFS ACLs, PowerShell queries, local accounts & services'
+    note: 'Inspected NTFS folder permissions with icacls and queried local user accounts and running services in PowerShell.',
+    cmd: 'Get-LocalUser | Select Name,Enabled'
   }
 ]
 
@@ -207,13 +207,18 @@ export function Lab() {
                       </span>
                     </div>
 
-                    {/* Authentic CLI Proof */}
-                    <div
-                      className="p-2.5 border font-mono text-[11px] overflow-x-auto space-y-1"
-                      style={{ backgroundColor: 'var(--canvas)', borderColor: 'var(--border-subtle)' }}
+                    <p
+                      className="text-sm leading-relaxed mb-3"
+                      style={{ fontFamily: 'var(--font-body)', color: 'var(--text-secondary)' }}
                     >
-                      <div style={{ color: 'var(--text)' }}>{mod.cmd}</div>
-                      <div style={{ color: 'var(--text-muted)' }}>{mod.out}</div>
+                      {mod.note}
+                    </p>
+
+                    <div
+                      className="px-3 py-2 border font-mono text-[11px] overflow-x-auto"
+                      style={{ backgroundColor: 'var(--canvas)', borderColor: 'var(--border-subtle)', color: 'var(--text)' }}
+                    >
+                      $ {mod.cmd}
                     </div>
                   </div>
                 )
