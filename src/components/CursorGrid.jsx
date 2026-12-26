@@ -583,7 +583,7 @@ const CursorGrid = ({
 
   useEffect(() => {
     wakeRef.current?.();
-  });
+  }, [cellSize, color, gridColor, gridOpacity, maxOpacity, fillOpacity, radius, holdTime, fadeDuration, spotlight, clickPulse, pulseSpeed, lightMode, edgeFade, intro]);
 
   return (
     <div ref={containerRef} className={`cursor-grid${className ? ` ${className}` : ''}`} style={style}>

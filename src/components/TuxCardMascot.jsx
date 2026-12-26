@@ -33,6 +33,13 @@ export function TuxCardMascot({ containerRef }) {
 
   const imgRef = useRef(null)
   const elementRef = useRef(null)
+  const dialogTimerRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      if (dialogTimerRef.current) clearTimeout(dialogTimerRef.current)
+    }
+  }, [])
 
   // Internal physics & state
   const stateRef = useRef({
@@ -216,11 +223,11 @@ export function TuxCardMascot({ containerRef }) {
       s.x = Math.max(minX, Math.min(maxX, s.x))
       s.y = Math.max(minY, Math.min(maxY, s.y))
 
-      // Frame selection from ANIMATION_TABLE
+      // Frame selection from ANIMATION_TABLE (only update React state on frame change)
       frameStep += 0.12 * dt
       const animFrames = ANIMATION_TABLE[s.state] || [28, 28]
       const frameIndex = animFrames[Math.floor(frameStep) % animFrames.length]
-      setCurrentFrame(frameIndex)
+      setCurrentFrame((prev) => (prev === frameIndex ? prev : frameIndex))
 
       // Direct transform update
       if (elementRef.current) {
@@ -252,7 +259,8 @@ export function TuxCardMascot({ containerRef }) {
     stateRef.current.state = 'AWAKE'
     stateRef.current.idleTicks = 0
 
-    setTimeout(() => {
+    if (dialogTimerRef.current) clearTimeout(dialogTimerRef.current)
+    dialogTimerRef.current = setTimeout(() => {
       setDialogText('')
     }, 2400)
   }

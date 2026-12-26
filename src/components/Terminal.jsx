@@ -24,6 +24,13 @@ export function Terminal({ isOpen = true, onClose, onToggleTheme, initialMode = 
   const inputRef = useRef(null)
   const terminalBodyRef = useRef(null)
   const isDoneRef = useRef(false)
+  const closeTimerRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+    }
+  }, [])
 
   const finish = useCallback(() => {
     if (isDoneRef.current) return
@@ -34,7 +41,7 @@ export function Terminal({ isOpen = true, onClose, onToggleTheme, initialMode = 
       // ignore
     }
     setIsFadingOut(true)
-    setTimeout(() => {
+    closeTimerRef.current = setTimeout(() => {
       onClose?.()
     }, 300)
   }, [onClose])
@@ -199,7 +206,7 @@ export function Terminal({ isOpen = true, onClose, onToggleTheme, initialMode = 
       case 'resume':
       case 'cv':
         output = 'Opening /resume.pdf...'
-        window.open('/resume.pdf', '_blank')
+        window.open('/resume.pdf', '_blank', 'noopener,noreferrer')
         break
 
       case 'contact':

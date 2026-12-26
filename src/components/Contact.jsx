@@ -1,16 +1,28 @@
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import CipherReveal from './animations/CipherReveal'
 
 export function Contact() {
   const [copied, setCopied] = useState(false)
   const [formStatus, setFormStatus] = useState('idle') // 'idle' | 'sending' | 'success' | 'error'
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' })
+  const [formData, setFormData] = useState({ name: '', email: '', message: '', botcheck: '' })
+  const copyTimerRef = useRef(null)
   const email = 'aaditya.dakhore.work@gmail.com'
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(email)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+    }
+  }, [])
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopied(true)
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // Clipboard API unavailable in restricted contexts
+    }
   }
 
   const handleInputChange = (e) => {
@@ -20,6 +32,7 @@ export function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (formData.botcheck) return
     setFormStatus('sending')
 
     try {
@@ -36,23 +49,20 @@ export function Contact() {
           from_name: formData.name,
           replyto: formData.email,
           message: formData.message,
-          to_email: email
+          to_email: email,
+          botcheck: ''
         })
       })
 
       const data = await res.json()
-      if (data.success) {
+      if (res.ok && data.success) {
         setFormStatus('success')
-        setFormData({ name: '', email: '', message: '' })
+        setFormData({ name: '', email: '', message: '', botcheck: '' })
       } else {
-        // Fallback: If API returns error, open default mail client pre-filled
-        window.location.href = `mailto:${email}?subject=Message from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message + '\n\nFrom: ' + formData.email)}`
-        setFormStatus('success')
+        setFormStatus('error')
       }
     } catch {
-      // Offline or network error: fallback to mailto
-      window.location.href = `mailto:${email}?subject=Message from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message + '\n\nFrom: ' + formData.email)}`
-      setFormStatus('success')
+      setFormStatus('error')
     }
   }
 
@@ -210,6 +220,34 @@ export function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs">
+                  {/* Web3Forms honeypot */}
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    checked={Boolean(formData.botcheck)}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, botcheck: e.target.checked ? '1' : '' }))}
+                    className="hidden"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                  />
+
+                  {formStatus === 'error' && (
+                    <div
+                      className="p-3 border text-xs flex flex-wrap items-center justify-between gap-2"
+                      style={{ borderColor: 'var(--orange)', backgroundColor: 'var(--orange-dim)', color: 'var(--text)' }}
+                    >
+                      <span>Could not send via form.</span>
+                      <a
+                        href={`mailto:${email}?subject=Message from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message + '\n\nFrom: ' + formData.email)}`}
+                        className="underline font-semibold"
+                        style={{ color: 'var(--orange)' }}
+                      >
+                        Open email client →
+                      </a>
+                    </div>
+                  )}
+
                   <div>
                     <label className="block mb-1.5 uppercase tracking-wider font-semibold" style={{ color: 'var(--text-secondary)' }}>
                       Name
@@ -218,6 +256,7 @@ export function Contact() {
                       type="text"
                       name="name"
                       required
+                      maxLength={100}
                       value={formData.name}
                       onChange={handleInputChange}
                       placeholder="e.g. Alex Turing"
@@ -238,6 +277,7 @@ export function Contact() {
                       type="email"
                       name="email"
                       required
+                      maxLength={160}
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="e.g. alex@example.com"
@@ -257,6 +297,7 @@ export function Contact() {
                     <textarea
                       name="message"
                       required
+                      maxLength={2000}
                       rows={4}
                       value={formData.message}
                       onChange={handleInputChange}
