@@ -1,182 +1,288 @@
-import React from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import CipherReveal from './animations/CipherReveal'
 
+const COMPLETED_MODULES = [
+  {
+    num: '01',
+    name: 'Introduction To Information Security',
+    cmd: '$ whoami && id && cat /etc/passwd | grep -v nologin',
+    out: 'uid=1000(aaditya) · CIA triad, risk surface, privilege boundaries'
+  },
+  {
+    num: '02',
+    name: 'Network Foundations',
+    cmd: '$ ip -br addr && arp -n',
+    out: 'eth0 UP 192.168.100.12/24 · OSI L1–L4, MAC/ARP, subnetting'
+  },
+  {
+    num: '03',
+    name: 'Introduction to Networking',
+    cmd: '$ ss -tulnp && traceroute -n 10.10.0.1',
+    out: 'TCP/UDP sockets, routing hops, DNS & ICMP path verification'
+  },
+  {
+    num: '04',
+    name: 'Linux Fundamentals',
+    cmd: '$ chmod 600 ~/.ssh/id_ed25519 && systemctl is-active sshd',
+    out: 'active · filesystem permissions, systemd units, journalctl logs'
+  },
+  {
+    num: '05',
+    name: 'Introduction to Bash Scripting',
+    cmd: '$ for ip in $(cat hosts.txt); do ping -c 1 -W 1 $ip; done',
+    out: 'loops, pipes, grep/awk/sed parsing, exit-code checks'
+  },
+  {
+    num: '06',
+    name: 'Windows Fundamentals',
+    cmd: 'PS> Get-LocalUser | Select Name,Enabled; icacls C:\\inetpub',
+    out: 'NTFS ACLs, PowerShell queries, local accounts & services'
+  }
+]
+
+const LOCKED_MODULES = [
+  { num: '07', name: 'Network Traffic Analysis', state: 'IN PROGRESS' },
+  { num: '08', name: 'Introduction to Web Applications', state: 'QUEUED' }
+]
+
+const CCNA_SPECS = [
+  { label: 'Models', value: 'OSI & TCP/IP encapsulation' },
+  { label: 'Addressing', value: 'IPv4/IPv6 & VLSM subnetting' },
+  { label: 'Switching', value: 'Ethernet, ARP & 802.1Q VLANs' },
+  { label: 'Routing', value: 'Static & default routes' },
+  { label: 'Lab Env', value: 'Cisco Packet Tracer' }
+]
+
+function CcnaSeal({ settled }) {
+  return (
+    <div
+      className="shrink-0 transition-transform duration-500"
+      style={{
+        transform: settled ? 'rotate(-6deg) scale(1)' : 'rotate(-14deg) scale(1.12)'
+      }}
+    >
+      <svg width="88" height="88" viewBox="0 0 100 100" aria-label="Cisco CCNA Verified Seal">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="var(--orange)" strokeWidth="1.5" strokeDasharray="4 3" />
+        <circle cx="50" cy="50" r="38" fill="var(--orange-dim)" stroke="var(--orange)" strokeWidth="1.5" />
+        <text x="50" y="34" textAnchor="middle" fill="var(--orange)" fontSize="8" fontFamily="var(--font-mono)" fontWeight="700">
+          CISCO · ITN
+        </text>
+        <text x="50" y="53" textAnchor="middle" fill="var(--text)" fontSize="11.5" fontFamily="var(--font-mono)" fontWeight="800">
+          VERIFIED
+        </text>
+        <text x="50" y="69" textAnchor="middle" fill="var(--orange)" fontSize="8.5" fontFamily="var(--font-mono)" fontWeight="700">
+          2023
+        </text>
+      </svg>
+    </div>
+  )
+}
+
 export function Lab() {
-  const htbModules = [
-    { name: 'Linux Fundamentals', status: 'Completed', completed: true },
-    { name: 'Web Requests', status: 'Completed', completed: true },
-    { name: 'Network Traffic Analysis', status: 'In Progress', completed: false },
-    { name: 'Introduction to Web Applications', status: 'Queued', completed: false },
-  ]
+  const railRef = useRef(null)
+  const dossierRef = useRef(null)
+  const [fill, setFill] = useState(0)
+  const [sealSettled, setSealSettled] = useState(false)
+
+  useEffect(() => {
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const el = railRef.current
+      if (el) {
+        const rect = el.getBoundingClientRect()
+        const vh = window.innerHeight
+        const val = (vh * 0.72 - rect.top) / Math.max(1, rect.height)
+        setFill(Math.max(0, Math.min(1, val)))
+      }
+      const dossier = dossierRef.current
+      if (dossier && dossier.getBoundingClientRect().top < window.innerHeight * 0.85) {
+        setSealSettled(true)
+      }
+    }
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    update()
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
 
   return (
-    <section id="lab" className="py-24 border-t w-full" style={{ borderColor: 'var(--border)' }}>
+    <section id="lab" className="py-20 border-t w-full" style={{ borderColor: 'var(--border)' }}>
       <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-8 lg:px-12">
-      {/* Overline */}
-      <div className="flex items-center gap-3 mb-3">
-        <CipherReveal
-          text="[03] · LAB"
-          as="span"
-          className="font-mono text-xs tracking-widest uppercase font-semibold"
-          style={{ color: 'var(--cobalt)' }}
-          speed={28}
-          trigger="view"
-        />
-        <div className="h-px flex-1 max-w-[80px]" style={{ backgroundColor: 'var(--border)' }} />
-      </div>
-
-      <h2
-        className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-12"
-        style={{ fontFamily: 'var(--font-display)' }}
-      >
-        Security & Certifications
-      </h2>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Column: Hack The Box Academy Path */}
-        <div
-          className="lg:col-span-7 rounded-2xl p-6 sm:p-8 construct-card relative overflow-hidden"
-          style={{
-            backgroundColor: 'var(--surface)',
-            border: '1px solid var(--border)'
-          }}
-        >
-          {/* Top accent */}
-          <div className="absolute top-0 left-0 right-0 h-1" style={{ backgroundColor: 'var(--cobalt)' }} />
-
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-mono font-bold tracking-wider uppercase" style={{ color: 'var(--cobalt)' }}>
-              [PATH] HACK THE BOX ACADEMY
-            </span>
-            <span
-              className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full"
-              style={{
-                backgroundColor: 'var(--cobalt-dim)',
-                color: 'var(--cobalt)',
-                border: '1px solid var(--cobalt-border)'
-              }}
-            >
-              IN PROGRESS
-            </span>
-          </div>
-
-          <h3 className="text-xl sm:text-2xl font-bold mb-3" style={{ fontFamily: 'var(--font-display)', color: 'var(--text)' }}>
-            Junior Cybersecurity Analyst
-          </h3>
-
-          <p className="text-sm font-normal leading-relaxed mb-6" style={{ color: 'var(--text-secondary)' }}>
-            Rigorous hands-on training path covering practical threat hunting, network traffic telemetry, packet capture triage, and Linux kernel fundamentals.
-          </p>
-
-          {/* Module Verification Table */}
-          <div className="space-y-3 pt-4 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
-            <span className="text-xs font-mono uppercase tracking-wider block mb-2" style={{ color: 'var(--text-muted)' }}>
-              // Verified Module Statuses
-            </span>
-
-            {htbModules.map((mod, idx) => (
-              <div
-                key={idx}
-                className="flex items-center justify-between p-3 rounded-lg text-sm"
-                style={{
-                  backgroundColor: 'var(--surface-raised)',
-                  border: '1px solid var(--border-subtle)'
-                }}
-              >
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className={`w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold ${
-                      mod.completed ? 'text-emerald-600 bg-emerald-500/10' : 'text-amber-500 bg-amber-500/10'
-                    }`}
-                  >
-                    {mod.completed ? '✓' : '⟳'}
-                  </span>
-                  <span className="font-medium text-xs sm:text-sm" style={{ color: 'var(--text)' }}>
-                    {mod.name}
-                  </span>
-                </div>
-                <span
-                  className="text-xs font-mono font-medium"
-                  style={{
-                    color: mod.completed ? 'var(--cobalt)' : 'var(--text-muted)'
-                  }}
-                >
-                  {mod.status}
-                </span>
-              </div>
-            ))}
-          </div>
+        {/* Overline */}
+        <div className="flex items-center gap-3 mb-3">
+          <CipherReveal
+            text="[03] · LAB"
+            as="span"
+            className="font-mono text-xs tracking-widest uppercase font-semibold"
+            style={{ color: 'var(--cobalt)' }}
+            speed={28}
+            trigger="view"
+          />
+          <div className="h-px flex-1 max-w-[80px]" style={{ backgroundColor: 'var(--border)' }} />
         </div>
 
-        {/* Right Column: Cisco CCNA Certification & Protocol Labs */}
-        <div className="lg:col-span-5 space-y-6">
-          {/* CCNA Card */}
-          <div
-            className="rounded-2xl p-6 sm:p-7 construct-card relative overflow-hidden"
-            style={{
-              backgroundColor: 'var(--surface)',
-              border: '1px solid var(--border)'
-            }}
-          >
-            <div className="absolute top-0 left-0 right-0 h-1" style={{ backgroundColor: 'var(--orange)' }} />
+        <h2
+          className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-10"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          Labs & Certifications
+        </h2>
 
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-mono font-bold tracking-wider uppercase" style={{ color: 'var(--orange)' }}>
-                [CERTIFICATION] CISCO
-              </span>
-              <span
-                className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full"
-                style={{
-                  backgroundColor: 'var(--orange-dim)',
-                  color: 'var(--orange)',
-                  border: '1px solid var(--orange-border)'
-                }}
-              >
-                CERTIFIED · 2023
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* LEFT (Progressive): HTB Academy Scroll-Scrubbed Rail + Shadowed Locked Tail */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b" style={{ borderColor: 'var(--border)' }}>
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-widest" style={{ color: 'var(--cobalt)' }}>
+                  Hack The Box Academy
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold mt-0.5" style={{ fontFamily: 'var(--font-display)' }}>
+                  Junior Cybersecurity Analyst
+                </h3>
+              </div>
+              <span className="font-mono text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                <strong style={{ color: 'var(--cobalt)' }}>6</strong> Completed · In Progress
               </span>
             </div>
 
-            <h3 className="text-xl font-bold mb-2" style={{ fontFamily: 'var(--font-display)', color: 'var(--text)' }}>
-              Cisco CCNA: Introduction to Networks (ITN)
-            </h3>
-
-            <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--text-secondary)' }}>
-              Certified comprehension of OSI & TCP/IP models, IPv4/IPv6 subnetting, Ethernet switching, routing algorithms, and network protocol architecture.
-            </p>
-
-            <div className="flex flex-wrap gap-1.5 pt-2">
-              {['OSI Model', 'IPv4/IPv6 Subnetting', 'Ethernet', 'Routing Protocols', 'Packet Tracer'].map((tag) => (
-                <span
-                  key={tag}
-                  className="text-[11px] font-mono px-2 py-0.5 rounded"
+            {/* Scroll-Scrubbed Rail */}
+            <div ref={railRef} className="relative pl-7 space-y-5">
+              {/* Base Track */}
+              <div className="absolute left-[7px] top-2 bottom-2 w-0.5" style={{ backgroundColor: 'var(--border)' }}>
+                <div
+                  className="w-full origin-top transition-transform duration-75"
                   style={{
-                    backgroundColor: 'var(--surface-raised)',
-                    color: 'var(--text-secondary)'
+                    height: '100%',
+                    transform: `scaleY(${fill})`,
+                    backgroundColor: 'var(--cobalt)'
                   }}
+                />
+              </div>
+
+              {COMPLETED_MODULES.map((mod, idx) => {
+                const threshold = idx / Math.max(1, COMPLETED_MODULES.length) * 0.85
+                const lit = fill >= threshold
+                return (
+                  <div
+                    key={mod.num}
+                    className="relative p-4 sm:p-5 border transition-all duration-400"
+                    style={{
+                      backgroundColor: 'var(--surface)',
+                      borderColor: lit ? 'var(--cobalt-border)' : 'var(--border)',
+                      opacity: lit ? 1 : 0.35,
+                      transform: lit ? 'translateY(0)' : 'translateY(10px)'
+                    }}
+                  >
+                    {/* Rail Node */}
+                    <span
+                      className="absolute -left-[27px] top-5 w-3 h-3 border-2 transition-colors duration-300"
+                      style={{
+                        borderColor: lit ? 'var(--cobalt)' : 'var(--border)',
+                        backgroundColor: lit ? 'var(--cobalt)' : 'var(--canvas)'
+                      }}
+                    />
+
+                    <div className="flex items-baseline justify-between gap-3 mb-2">
+                      <h4 className="text-base sm:text-lg font-bold leading-snug" style={{ color: 'var(--text)' }}>
+                        <span className="font-mono text-xs mr-2" style={{ color: 'var(--cobalt)' }}>{mod.num}</span>
+                        {mod.name}
+                      </h4>
+                      <span className="font-mono text-[10.5px] shrink-0" style={{ color: 'var(--cobalt)' }}>
+                        DONE
+                      </span>
+                    </div>
+
+                    {/* Authentic CLI Proof */}
+                    <div
+                      className="p-2.5 border font-mono text-[11px] overflow-x-auto space-y-1"
+                      style={{ backgroundColor: 'var(--canvas)', borderColor: 'var(--border-subtle)' }}
+                    >
+                      <div style={{ color: 'var(--text)' }}>{mod.cmd}</div>
+                      <div style={{ color: 'var(--text-muted)' }}>{mod.out}</div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+
+            {/* Shadowed, Non-Scrollable Locked Rows */}
+            <div className="pt-4 border-t border-dashed space-y-2.5 pointer-events-none select-none" style={{ borderColor: 'var(--border)' }}>
+              <div className="font-mono text-[10.5px] uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>
+                Next in Path
+              </div>
+              {LOCKED_MODULES.map((m) => (
+                <div
+                  key={m.num}
+                  className="px-4 py-2.5 border border-dashed flex items-center justify-between gap-3 opacity-55"
+                  style={{ borderColor: 'var(--border)', backgroundColor: 'transparent' }}
                 >
-                  {tag}
-                </span>
+                  <span className="text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
+                    <span className="font-mono text-xs mr-2">{m.num}</span>
+                    {m.name}
+                  </span>
+                  <span className="font-mono text-[10.5px] shrink-0" style={{ color: 'var(--text-muted)' }}>
+                    {m.state}
+                  </span>
+                </div>
               ))}
             </div>
           </div>
 
-          {/* Security Methodology */}
-          <div
-            className="rounded-2xl p-6 construct-card"
+          {/* RIGHT (Completed): Sticky Cisco CCNA Official Dossier */}
+          <aside
+            ref={dossierRef}
+            className="lg:col-span-5 lg:sticky lg:top-24 p-6 sm:p-7 border relative flex flex-col justify-between gap-6"
             style={{
               backgroundColor: 'var(--surface)',
-              border: '1px solid var(--border)'
+              borderColor: 'var(--border)',
+              boxShadow: '5px 5px 0px var(--border)'
             }}
           >
-            <h4 className="text-xs font-mono font-bold tracking-wider uppercase mb-3" style={{ color: 'var(--cobalt)' }}>
-              // Practical Security Methodology
-            </h4>
-            <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Engaged in hands-on exploration across packet capture inspection (Wireshark), network surface mapping (Nmap), web security proxies (Burp Suite), and Linux server hardening.
-            </p>
-          </div>
+            {/* Corner Registration Ticks */}
+            <span className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2" style={{ borderColor: 'var(--orange)' }} />
+            <span className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2" style={{ borderColor: 'var(--orange)' }} />
+            <span className="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2" style={{ borderColor: 'var(--orange)' }} />
+            <span className="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2" style={{ borderColor: 'var(--orange)' }} />
+
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-widest" style={{ color: 'var(--orange)' }}>
+                  Cisco Networking Academy
+                </div>
+                <h3 className="text-2xl font-black mt-1 leading-tight" style={{ fontFamily: 'var(--font-display)' }}>
+                  CCNA: Introduction to Networks (ITN)
+                </h3>
+              </div>
+              <CcnaSeal settled={sealSettled} />
+            </div>
+
+            <div className="divide-y border-t border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+              {CCNA_SPECS.map((spec) => (
+                <div key={spec.label} className="py-2.5 flex items-baseline justify-between gap-4 text-xs">
+                  <span className="font-mono uppercase tracking-wider shrink-0" style={{ color: 'var(--text-muted)' }}>
+                    {spec.label}
+                  </span>
+                  <span className="font-mono text-right" style={{ color: 'var(--text)' }}>
+                    {spec.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="font-mono text-[11px] flex items-center justify-between" style={{ color: 'var(--text-muted)' }}>
+              <span>ISSUER: CISCO</span>
+              <span style={{ color: 'var(--orange)' }}>COMPLETED · 2023</span>
+            </div>
+          </aside>
         </div>
-      </div>
       </div>
     </section>
   )
