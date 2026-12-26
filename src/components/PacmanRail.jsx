@@ -74,7 +74,7 @@ export function PacmanRail() {
   const scrollToSection = (id) => {
     const el = document.getElementById(id)
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
+      el.scrollIntoView({ behavior: isReduced.current ? 'auto' : 'smooth' })
     }
   }
 

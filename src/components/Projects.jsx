@@ -205,6 +205,7 @@ export function Projects() {
                       indexItemRefs.current[idx] = el
                     }}
                     type="button"
+                    aria-pressed={selected}
                     onClick={() => handleSelectProject(idx)}
                     className="text-left p-4 border transition-all cursor-pointer relative"
                     style={{

@@ -53,6 +53,16 @@ export function Terminal({ isOpen = true, onClose, onToggleTheme, initialMode = 
     }
   }, [lines, currentPrompt])
 
+  // Lock body scroll while terminal modal is open
+  useEffect(() => {
+    if (!isOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [isOpen])
+
   // Auto focus input when in interactive mode
   useEffect(() => {
     if (isInteractive && isOpen) {
@@ -285,6 +295,9 @@ export function Terminal({ isOpen = true, onClose, onToggleTheme, initialMode = 
       }}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Interactive Terminal"
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-2xl rounded-xl overflow-hidden shadow-2xl transition-all"
         style={{
@@ -302,9 +315,11 @@ export function Terminal({ isOpen = true, onClose, onToggleTheme, initialMode = 
           }}
         >
           <div className="flex items-center gap-2">
-            <div
+            <button
+              type="button"
               className="w-3 h-3 rounded-full bg-red-500 cursor-pointer hover:opacity-80 transition-opacity"
               onClick={finish}
+              aria-label="Close terminal"
               title="Close Terminal (ESC)"
             />
             <div className="w-3 h-3 rounded-full bg-amber-400" />
@@ -396,6 +411,7 @@ export function Terminal({ isOpen = true, onClose, onToggleTheme, initialMode = 
               <input
                 ref={inputRef}
                 type="text"
+                aria-label="Terminal command input"
                 value={userInput}
                 onChange={(e) => setUserInput(e.target.value)}
                 onKeyDown={handleInputKeyDown}

@@ -88,7 +88,7 @@ export function Contact() {
         </h2>
 
         <div
-          className="rounded-2xl p-6 sm:p-10 lg:p-12 construct-card relative overflow-hidden"
+          className="p-6 sm:p-10 lg:p-12 construct-card relative overflow-hidden"
           style={{
             backgroundColor: 'var(--surface)',
             border: '1px solid var(--border)'
@@ -126,7 +126,7 @@ export function Contact() {
                     <button
                       type="button"
                       onClick={copyEmail}
-                      className="px-3 py-1.5 rounded-lg text-xs font-mono font-medium cursor-pointer transition-all active:scale-95"
+                      className="px-3 py-1.5 text-xs font-mono font-medium cursor-pointer transition-all active:scale-95"
                       style={{
                         backgroundColor: 'var(--surface-raised)',
                         border: '1px solid var(--border)',
@@ -136,6 +136,9 @@ export function Contact() {
                     >
                       {copied ? '✓ Copied' : 'Copy'}
                     </button>
+                    <span className="sr-only" aria-live="polite">
+                      {copied ? 'Email copied to clipboard' : ''}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -186,7 +189,7 @@ export function Contact() {
 
             {/* Right Column: Direct In-Browser Transmission Form */}
             <div
-              className="p-6 sm:p-8 rounded-xl border relative"
+              className="p-6 sm:p-8 border relative"
               style={{
                 backgroundColor: 'var(--surface-raised)',
                 borderColor: 'var(--border-subtle)'
@@ -212,7 +215,7 @@ export function Contact() {
                   <button
                     type="button"
                     onClick={() => setFormStatus('idle')}
-                    className="text-xs px-4 py-2 rounded-lg font-mono font-semibold hover:underline"
+                    className="text-xs px-4 py-2 font-mono font-semibold hover:underline"
                     style={{ color: 'var(--cobalt)' }}
                   >
                     Send another message →
@@ -249,10 +252,11 @@ export function Contact() {
                   )}
 
                   <div>
-                    <label className="block mb-1.5 uppercase tracking-wider font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                    <label htmlFor="contact-name" className="block mb-1.5 uppercase tracking-wider font-semibold" style={{ color: 'var(--text-secondary)' }}>
                       Name
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       name="name"
                       required
@@ -260,7 +264,7 @@ export function Contact() {
                       value={formData.name}
                       onChange={handleInputChange}
                       placeholder="e.g. Alex Turing"
-                      className="w-full px-3.5 py-2.5 rounded-lg border outline-none transition-all font-sans text-sm"
+                      className="w-full px-3.5 py-2.5 border outline-none transition-all font-sans text-sm focus:border-[var(--cobalt)]"
                       style={{
                         backgroundColor: 'var(--surface)',
                         borderColor: 'var(--border)',
@@ -270,10 +274,11 @@ export function Contact() {
                   </div>
 
                   <div>
-                    <label className="block mb-1.5 uppercase tracking-wider font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                    <label htmlFor="contact-email" className="block mb-1.5 uppercase tracking-wider font-semibold" style={{ color: 'var(--text-secondary)' }}>
                       Email
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       name="email"
                       required
@@ -281,7 +286,7 @@ export function Contact() {
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="e.g. alex@example.com"
-                      className="w-full px-3.5 py-2.5 rounded-lg border outline-none transition-all font-sans text-sm"
+                      className="w-full px-3.5 py-2.5 border outline-none transition-all font-sans text-sm focus:border-[var(--cobalt)]"
                       style={{
                         backgroundColor: 'var(--surface)',
                         borderColor: 'var(--border)',
@@ -291,10 +296,11 @@ export function Contact() {
                   </div>
 
                   <div>
-                    <label className="block mb-1.5 uppercase tracking-wider font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                    <label htmlFor="contact-message" className="block mb-1.5 uppercase tracking-wider font-semibold" style={{ color: 'var(--text-secondary)' }}>
                       Message
                     </label>
                     <textarea
+                      id="contact-message"
                       name="message"
                       required
                       maxLength={2000}
@@ -302,7 +308,7 @@ export function Contact() {
                       value={formData.message}
                       onChange={handleInputChange}
                       placeholder="Hi Aaditya, let's discuss an internship role / security project..."
-                      className="w-full px-3.5 py-2.5 rounded-lg border outline-none transition-all font-sans text-sm resize-none"
+                      className="w-full px-3.5 py-2.5 border outline-none transition-all font-sans text-sm resize-none focus:border-[var(--cobalt)]"
                       style={{
                         backgroundColor: 'var(--surface)',
                         borderColor: 'var(--border)',
@@ -314,9 +320,9 @@ export function Contact() {
                   <button
                     type="submit"
                     disabled={formStatus === 'sending'}
-                    className="w-full py-3 rounded-lg font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
+                    className="w-full py-3 font-mono text-xs font-bold uppercase tracking-wider cursor-pointer transition-all hover:opacity-90 active:scale-[0.99] flex items-center justify-center gap-2"
                     style={{
-                      backgroundColor: 'var(--cobalt)',
+                      backgroundColor: '#1d4ed8',
                       color: '#ffffff',
                       opacity: formStatus === 'sending' ? 0.7 : 1
                     }}

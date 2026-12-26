@@ -48,7 +48,8 @@ export function Nav({ theme, onToggleTheme }) {
     setMobileMenuOpen(false)
     const el = document.getElementById(id)
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
     }
   }
 
@@ -180,6 +181,7 @@ export function Nav({ theme, onToggleTheme }) {
               color: 'var(--text)'
             }}
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

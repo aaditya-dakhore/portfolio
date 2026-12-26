@@ -85,6 +85,13 @@ export function Lab() {
   const [sealSettled, setSealSettled] = useState(false)
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) {
+      setFill(1)
+      setSealSettled(true)
+      return
+    }
+
     let raf = 0
     const update = () => {
       raf = 0
@@ -177,8 +184,8 @@ export function Lab() {
                     style={{
                       backgroundColor: 'var(--surface)',
                       borderColor: lit ? 'var(--cobalt-border)' : 'var(--border)',
-                      opacity: lit ? 1 : 0.35,
-                      transform: lit ? 'translateY(0)' : 'translateY(10px)'
+                      opacity: lit ? 1 : 0.82,
+                      transform: lit ? 'translateY(0)' : 'translateY(6px)'
                     }}
                   >
                     {/* Rail Node */}
@@ -221,14 +228,14 @@ export function Lab() {
               {LOCKED_MODULES.map((m) => (
                 <div
                   key={m.num}
-                  className="px-4 py-2.5 border border-dashed flex items-center justify-between gap-3 opacity-55"
+                  className="px-4 py-2.5 border border-dashed flex items-center justify-between gap-3 opacity-75"
                   style={{ borderColor: 'var(--border)', backgroundColor: 'transparent' }}
                 >
-                  <span className="text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
+                  <span className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
                     <span className="font-mono text-xs mr-2">{m.num}</span>
                     {m.name}
                   </span>
-                  <span className="font-mono text-[10.5px] shrink-0" style={{ color: 'var(--text-muted)' }}>
+                  <span className="font-mono text-[10.5px] shrink-0" style={{ color: 'var(--text-secondary)' }}>
                     {m.state}
                   </span>
                 </div>
