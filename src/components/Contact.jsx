@@ -99,7 +99,7 @@ export function Contact() {
                 {/* Interactive Email Bar */}
                 <div className="mb-8">
                   <span className="block text-xs font-mono uppercase tracking-wider mb-2" style={{ color: 'var(--text-muted)' }}>
-                    Direct Frequency // Email
+                    Email
                   </span>
                   <div className="flex flex-wrap items-center gap-3">
                     <a
@@ -184,10 +184,7 @@ export function Contact() {
             >
               <div className="flex items-center justify-between pb-3 mb-5 border-b font-mono text-xs" style={{ borderColor: 'var(--border)' }}>
                 <span className="font-semibold tracking-wider" style={{ color: 'var(--cobalt)' }}>
-                  DIRECT TRANSMISSION // DISPATCH
-                </span>
-                <span className="text-[10px] uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>
-                  NO LOGIN REQ.
+                  Send a Message
                 </span>
               </div>
 
@@ -197,10 +194,10 @@ export function Contact() {
                     ✓
                   </div>
                   <h3 className="text-base font-bold mb-2" style={{ color: 'var(--text)' }}>
-                    Transmission Dispatched
+                    Message Sent
                   </h3>
                   <p className="text-xs mb-6 max-w-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                    Your message has been routed to {email}. I’ll get back to you shortly.
+                    Your message has been sent to {email}. I’ll get back to you shortly.
                   </p>
                   <button
                     type="button"
@@ -215,7 +212,7 @@ export function Contact() {
                 <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs">
                   <div>
                     <label className="block mb-1.5 uppercase tracking-wider font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                      Sender Identity // Name
+                      Name
                     </label>
                     <input
                       type="text"
@@ -235,7 +232,7 @@ export function Contact() {
 
                   <div>
                     <label className="block mb-1.5 uppercase tracking-wider font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                      Return Address // Email
+                      Email
                     </label>
                     <input
                       type="email"
@@ -255,7 +252,7 @@ export function Contact() {
 
                   <div>
                     <label className="block mb-1.5 uppercase tracking-wider font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                      Payload // Message
+                      Message
                     </label>
                     <textarea
                       name="message"
@@ -286,11 +283,11 @@ export function Contact() {
                     {formStatus === 'sending' ? (
                       <>
                         <span className="w-3 h-3 rounded-full border-2 border-white border-t-transparent animate-spin" />
-                        <span>Transmitting Payload...</span>
+                        <span>Sending...</span>
                       </>
                     ) : (
                       <>
-                        <span>[ Transmit Message → ]</span>
+                        <span>Send Message →</span>
                       </>
                     )}
                   </button>

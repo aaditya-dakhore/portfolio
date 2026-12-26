@@ -104,12 +104,6 @@ export function Nav({ theme, onToggleTheme }) {
                     border: isActive ? '1px solid var(--cobalt-border)' : '1px solid transparent'
                   }}
                 >
-                  <span
-                    className="text-[10px] font-mono tracking-tight"
-                    style={{ color: 'var(--cobalt)', opacity: isActive ? 1 : 0.75 }}
-                  >
-                    {item.coord}
-                  </span>
                   <span>{item.label}</span>
                 </a>
               )
@@ -130,9 +124,6 @@ export function Nav({ theme, onToggleTheme }) {
               aria-label="Open Resume Softcopy (PDF)"
               title="Open Resume Softcopy (PDF)"
             >
-              <span className="text-[10px] font-mono tracking-tight" style={{ color: 'var(--orange)' }}>
-                [CV]
-              </span>
               <span>Resume</span>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
@@ -234,12 +225,6 @@ export function Nav({ theme, onToggleTheme }) {
                   }}
                 >
                   <span>{item.label}</span>
-                  <span
-                    className="text-xs font-mono"
-                    style={{ color: 'var(--cobalt)' }}
-                  >
-                    {item.coord}
-                  </span>
                 </a>
               )
             })}
@@ -259,7 +244,7 @@ export function Nav({ theme, onToggleTheme }) {
             >
               <span>Resume</span>
               <span className="text-xs font-mono" style={{ color: 'var(--orange)' }}>
-                [PDF] ↗
+                PDF ↗
               </span>
             </a>
           </div>

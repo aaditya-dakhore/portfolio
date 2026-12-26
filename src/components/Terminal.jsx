@@ -58,7 +58,7 @@ export function Terminal({ isOpen = true, onClose, onToggleTheme, initialMode = 
     if (initialMode === 'interactive') {
       setIsInteractive(true)
       setLines([
-        { cmd: 'system --status', out: '[SYS-01] Terminal Session Initialized. Type "help" for command matrix.' }
+        { cmd: 'system --status', out: 'Terminal ready. Type "help" for available commands.' }
       ])
       return
     }
@@ -175,7 +175,7 @@ export function Terminal({ isOpen = true, onClose, onToggleTheme, initialMode = 
         break
 
       case 'about':
-        output = 'Passionate about systems architecture, low-level programming (C/C++), and cybersecurity operations. Actively preparing for security certifications and building resilient software.'
+        output = 'B.Tech CSE student focused on backend APIs (Python/Flask), Linux administration, and network security labs.'
         break
 
       case 'projects':
@@ -198,7 +198,7 @@ export function Terminal({ isOpen = true, onClose, onToggleTheme, initialMode = 
 
       case 'resume':
       case 'cv':
-        output = '[OK] Spawning /resume.pdf in new viewport...'
+        output = 'Opening /resume.pdf...'
         window.open('/resume.pdf', '_blank')
         break
 

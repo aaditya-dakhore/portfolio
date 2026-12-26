@@ -96,15 +96,15 @@ export function Hero({ theme }) {
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   <CipherReveal
-                    text="OPERATOR // SYS-01"
+                    text="PROFILE"
                     speed={25}
                     delay={100}
                     className="font-semibold tracking-wider text-[11px]"
                     style={{ color: 'var(--cobalt)' }}
                   />
                 </div>
-                <span className="text-[10px] px-2 py-0.5 rounded font-bold tracking-widest uppercase" style={{ backgroundColor: 'var(--cobalt-dim)', color: 'var(--cobalt)', border: '1px solid var(--cobalt-border)' }}>
-                  ONLINE
+                <span className="text-[10px] font-mono tracking-widest uppercase" style={{ color: 'var(--text-muted)' }}>
+                  Nagpur, IN
                 </span>
               </div>
 
@@ -139,7 +139,7 @@ export function Hero({ theme }) {
               <div className="grid grid-cols-2 gap-2.5 mb-5 font-mono text-xs">
                 <div className="p-2.5 rounded-lg border" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-subtle)' }}>
                   <div className="text-[10px] uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
-                    [01] Discipline
+                    Discipline
                   </div>
                   <div className="font-semibold text-xs leading-tight" style={{ color: 'var(--text)' }}>
                     <CipherReveal text="Systems & AppSec" speed={20} delay={300} />
@@ -148,7 +148,7 @@ export function Hero({ theme }) {
 
                 <div className="p-2.5 rounded-lg border" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-subtle)' }}>
                   <div className="text-[10px] uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
-                    [02] Primary
+                    Primary
                   </div>
                   <div className="font-semibold text-xs leading-tight" style={{ color: 'var(--text)' }}>
                     <CipherReveal text="Python · Java · C++" speed={20} delay={400} />
@@ -157,7 +157,7 @@ export function Hero({ theme }) {
 
                 <div className="p-2.5 rounded-lg border" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-subtle)' }}>
                   <div className="text-[10px] uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>
-                    [03] Track
+                    Track
                   </div>
                   <div className="font-semibold text-xs leading-tight" style={{ color: 'var(--text)' }}>
                     <CipherReveal text="CCNA · HTB Path" speed={20} delay={500} />
@@ -166,7 +166,7 @@ export function Hero({ theme }) {
 
                 <div className="p-2.5 rounded-lg border" style={{ backgroundColor: 'var(--surface)', borderColor: 'rgba(249, 87, 56, 0.35)' }}>
                   <div className="text-[10px] uppercase tracking-wider mb-1" style={{ color: 'var(--orange)' }}>
-                    [04] Status
+                    Status
                   </div>
                   <div className="font-semibold text-xs leading-tight" style={{ color: 'var(--orange)' }}>
                     <CipherReveal text="Open to Work →" speed={20} delay={600} />
@@ -183,7 +183,7 @@ export function Hero({ theme }) {
                   className="hover:underline flex items-center gap-1 font-semibold"
                   style={{ color: 'var(--cobalt)' }}
                 >
-                  <span>&gt; cat resume.pdf</span>
+                  <span>Resume (PDF)</span>
                   <span>↗</span>
                 </a>
                 <a
@@ -191,7 +191,7 @@ export function Hero({ theme }) {
                   className="hover:underline flex items-center gap-1 font-semibold"
                   style={{ color: 'var(--orange)' }}
                 >
-                  <span>&gt; ping contact</span>
+                  <span>Contact</span>
                   <span>→</span>
                 </a>
               </div>
@@ -212,7 +212,7 @@ export function Hero({ theme }) {
             <span className="font-medium" style={{ color: 'var(--text-secondary)' }}>Available for Internships & Engineering Roles</span>
           </div>
           <div className="text-[11px] font-mono tracking-widest uppercase font-semibold" style={{ color: 'var(--cobalt)' }}>
-            [SYS · ACTIVE]
+            Open for Internships
           </div>
         </div>
       </div>

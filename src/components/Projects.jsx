@@ -129,7 +129,7 @@ export function Projects() {
                       className="font-mono text-[10.5px] uppercase tracking-[0.15em]"
                       style={{ color: 'var(--text-muted)' }}
                     >
-                      [PROJECT_{project.num}] · {project.category}
+                      {project.num} · {project.category}
                     </div>
 
                     <div
@@ -218,7 +218,7 @@ export function Projects() {
                       <div className="absolute left-0 top-0 bottom-0 w-1" style={{ backgroundColor: accent }} />
                     )}
                     <div className="font-mono text-[10px] uppercase tracking-widest" style={{ color: accent }}>
-                      [{p.num}] · {p.category}
+                      {p.num} · {p.category}
                     </div>
                     <div
                       className="text-2xl uppercase mt-1 leading-none"
@@ -265,7 +265,7 @@ export function Projects() {
 
                     <div className="space-y-4 relative z-10">
                       <div className="font-mono text-[10.5px] uppercase tracking-[0.15em]" style={{ color: 'var(--text-muted)' }}>
-                        [PROJECT_{project.num}] · {project.category}
+                        {project.num} · {project.category}
                       </div>
 
                       <h3

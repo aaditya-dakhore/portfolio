@@ -95,7 +95,6 @@ function TuxVisual({ containerRef }) {
         style={{ backgroundColor: 'var(--canvas)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
       >
         <span>Move cursor to chase · Click mascot to switch (Tux / Ferris / GNU / Gopher)</span>
-        <span style={{ color: 'var(--orange)' }}>Interactive Sprite</span>
       </div>
     </>
   )

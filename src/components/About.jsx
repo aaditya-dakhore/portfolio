@@ -57,8 +57,7 @@ export function About() {
               className="text-sm sm:text-base leading-relaxed mt-4 font-normal"
               style={{ color: 'var(--text-secondary)' }}
             >
-              Passionate about building resilient systems from the ground up, dissecting network protocols, and developing automated tools.
-              Balancing rigorous security labs with practical software architecture.
+              Focused on backend APIs, Linux administration, and network security labs—documenting what I build and break along the way.
             </p>
           </div>
 
@@ -68,7 +67,7 @@ export function About() {
               className="text-xs font-mono tracking-widest uppercase font-semibold mb-4"
               style={{ color: 'var(--text-muted)' }}
             >
-              // Academic History & Industry Experience
+              Education & Internships
             </h3>
 
             {/* B.Tech */}
@@ -182,7 +181,7 @@ export function About() {
 
             <div className="flex items-center justify-between pb-4 mb-4 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
               <span className="text-xs font-mono font-bold tracking-widest uppercase" style={{ color: 'var(--cobalt)' }}>
-                SPEC // SPECIFICATION SHEET
+                Profile Summary
               </span>
             </div>
 

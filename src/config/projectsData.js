@@ -4,7 +4,7 @@ export const PROJECTS_DATA = [
     title: 'TrueCheck-backend',
     category: 'Backend & AI Microservice',
     description:
-      'High-throughput barcode food ingredient analysis engine. Interfaces with OpenFoodFacts API, aggregates nutritional taxonomy, processes real-time LLM inference via Groq AI, and securely syncs metadata to Firebase.',
+      'Barcode food ingredient analysis API built with Flask. Fetches product data from OpenFoodFacts, runs ingredient reviews via Groq AI, and stores user profiles in Firebase.',
     tags: ['Python', 'Flask', 'Groq AI', 'Firebase', 'REST API', 'OpenFoodFacts'],
     github: 'https://github.com/aaditya-dakhore/TrueCheck-backend',
     live: null,
@@ -15,7 +15,7 @@ export const PROJECTS_DATA = [
     title: 'tux-pet-js',
     category: 'Interactive Desktop Mascot',
     description:
-      'Lightweight desktop mascot companion featuring Tux the Linux penguin, GNU, and Ferris. Extended fork of Neko.js with cursor-reactive velocity vectors, idle behavior loops, and physics-based boundary collision in JS/C++.',
+      'Desktop mascot featuring Tux, GNU, and Ferris. Extended fork of Neko.js that tracks cursor movement, switches between idle and chase animations, and bounces off screen edges.',
     tags: ['JavaScript', 'C++', 'DOM Animation', 'Physics', 'Open Source'],
     github: 'https://github.com/aaditya-dakhore/tux-pet-js',
     live: 'https://aaditya-dakhore.github.io/tux-pet-js/',
@@ -37,7 +37,7 @@ export const PROJECTS_DATA = [
     title: 'habitquest',
     category: 'Gamified Android Application',
     description:
-      'Role-playing game productivity engine that converts real-world habits into XP, equipment upgrades, and boss encounters. Designed with offline SQLite persistence and custom Android UI/XML components.',
+      'Android habit tracker that turns daily tasks into XP, equipment upgrades, and boss fights, backed by offline SQLite storage and custom XML layouts.',
     tags: ['Android', 'Java/XML', 'SQLite', 'Game Mechanics', 'Material UI'],
     github: 'https://github.com/aaditya-dakhore/habitquest',
     live: null,
@@ -48,7 +48,7 @@ export const PROJECTS_DATA = [
     title: 'many more...',
     category: 'Archive & Lab',
     description:
-      'Continuous experiments, security tools, automation scripts, and learning repositories built across my journey.',
+      'Security lab notes, automation scripts, and smaller coursework repositories on GitHub.',
     tags: ['Open Source', 'Security Scripts', 'Automation', 'GitHub'],
     github: 'https://github.com/aaditya-dakhore?tab=repositories',
     live: null,
