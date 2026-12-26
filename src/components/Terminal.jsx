@@ -78,7 +78,7 @@ export function Terminal({ isOpen = true, onClose, onToggleTheme, initialMode = 
       setLines([
         { cmd: 'whoami', out: 'aaditya-dakhore' },
         { cmd: 'cat about.txt', out: 'B.Tech CSE student. Building projects, learning security, figuring things out as I go.' },
-        { cmd: 'ls ./projects/', out: 'tux-pet-js  TrueCheck-backend  habitquest  oddsHawk' },
+        { cmd: 'ls ./projects/', out: 'tux-pet-js  TrueCheck-backend  enterprise-network-project  habitquest' },
         { cmd: './launch-portfolio.sh', out: '[OK] Initializing... ████████████████████' }
       ])
       const timer = setTimeout(() => {
@@ -91,7 +91,7 @@ export function Terminal({ isOpen = true, onClose, onToggleTheme, initialMode = 
     const steps = [
       { cmd: 'whoami', output: 'aaditya-dakhore', pauseAfter: 280 },
       { cmd: 'cat about.txt', output: 'B.Tech CSE student. Systems programming, security, and open-source.', pauseAfter: 350 },
-      { cmd: 'ls ./projects/', output: 'tux-pet-js  TrueCheck-backend  habitquest  oddsHawk', pauseAfter: 300 },
+      { cmd: 'ls ./projects/', output: 'tux-pet-js  TrueCheck-backend  enterprise-network-project  habitquest', pauseAfter: 300 },
       { cmd: './launch-portfolio.sh', output: '[OK] Initializing Portfolio... ████████████████████', pauseAfter: 450 }
     ]
 
@@ -183,17 +183,17 @@ export function Terminal({ isOpen = true, onClose, onToggleTheme, initialMode = 
         output = `Featured Works:
   [01] TrueCheck-backend    - Python/Flask/Groq AI food analysis engine
   [02] tux-pet-js           - Desktop companion mascot in JS/C++ (with active card physics)
-  [03] enterprise-network   - Multi-branch Cisco Packet Tracer network with VLANs & ACLs
+  [03] enterprise-network-project - Multi-branch Cisco Packet Tracer network with VLANs & ACLs
   [04] habitquest           - RPG gamified productivity with SQLite
   [N]  many more...         - github.com/aaditya-dakhore?tab=repositories`
         break
 
       case 'skills':
         output = `Core Stack:
-  • Languages: C, C++, Python, JavaScript, Java, SQL
-  • Systems: Linux (Arch/Debian), Shell scripting, Git, Reverse Engineering
-  • Security: CCNA: ITN, HTB Analyst Track, OWASP Top 10, Network Recon
-  • Web & Data: React, Vite, Tailwind CSS, Flask, Firebase, SQLite`
+  • Languages: Python, Java, C++, JavaScript, HTML/CSS, Bash
+  • Security: CCNA: ITN, HTB Junior Analyst Track, Wireshark, Nmap, Burp Suite
+  • Tools: Git/GitHub, Flask, Firebase, Android SDK, Packet Tracer
+  • Platforms: Linux, Android, Windows`
         break
 
       case 'resume':
@@ -203,7 +203,7 @@ export function Terminal({ isOpen = true, onClose, onToggleTheme, initialMode = 
         break
 
       case 'contact':
-        output = 'Email: aadidakhore17@gmail.com | Phone: +91 97668 71022 | Location: Nagpur, MH, IN'
+        output = 'Email: aaditya.dakhore.work@gmail.com | Location: Nagpur, MH, IN'
         break
 
       case 'theme':

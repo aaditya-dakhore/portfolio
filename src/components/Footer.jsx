@@ -24,14 +24,10 @@ export function Footer() {
             speed={25}
             trigger="view"
           />{' '}
-          · 2025 · Engineered with React & WebGL
+          · 2026 · Built with React & Vite
         </div>
 
         <div className="flex items-center gap-6">
-          <span style={{ color: 'var(--text-muted)' }}>
-            Concept 02 Constructivist
-          </span>
-
           <button
             onClick={scrollToTop}
             className="hover:underline cursor-pointer transition-colors"

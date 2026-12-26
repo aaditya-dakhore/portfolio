@@ -45,7 +45,7 @@ export function Hero({ theme }) {
                 completions={[
                   'Security Learner',
                   'Low-Level Systems Explorer',
-                  'Reverse Engineering & AppSec',
+                  'Network Security & Linux',
                   'Builder of things that matter.'
                 ]}
                 typeSpeed={60}
@@ -130,7 +130,7 @@ export function Hero({ theme }) {
                     <CipherReveal text="Security & Systems Builder" speed={20} delay={200} />
                   </div>
                   <div className="text-[11px] font-mono mt-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
-                    B.Tech CSE '27 · CGPA 7.2
+                    B.Tech CSE '27
                   </div>
                 </div>
               </div>
@@ -151,7 +151,7 @@ export function Hero({ theme }) {
                     [02] Primary
                   </div>
                   <div className="font-semibold text-xs leading-tight" style={{ color: 'var(--text)' }}>
-                    <CipherReveal text="C / C++ · Python" speed={20} delay={400} />
+                    <CipherReveal text="Python · Java · C++" speed={20} delay={400} />
                   </div>
                 </div>
 

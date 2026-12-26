@@ -4,7 +4,7 @@ import CipherReveal from './animations/CipherReveal'
 const COMPLETED_MODULES = [
   {
     num: '01',
-    name: 'Introduction To Information Security',
+    name: 'Introduction to Information Security',
     cmd: '$ whoami && id && cat /etc/passwd | grep -v nologin',
     out: 'uid=1000(aaditya) · CIA triad, risk surface, privilege boundaries'
   },

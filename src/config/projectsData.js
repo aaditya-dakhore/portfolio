@@ -6,7 +6,7 @@ export const PROJECTS_DATA = [
     description:
       'High-throughput barcode food ingredient analysis engine. Interfaces with OpenFoodFacts API, aggregates nutritional taxonomy, processes real-time LLM inference via Groq AI, and securely syncs metadata to Firebase.',
     tags: ['Python', 'Flask', 'Groq AI', 'Firebase', 'REST API', 'OpenFoodFacts'],
-    github: 'https://github.com/rookie17/TrueCheck-backend',
+    github: 'https://github.com/aaditya-dakhore/TrueCheck-backend',
     live: null,
     accent: 'cobalt'
   },

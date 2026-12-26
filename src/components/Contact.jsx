@@ -23,7 +23,7 @@ export function Contact() {
     setFormStatus('sending')
 
     try {
-      // Using Web3Forms API (100% free, sends directly to aadidakhore17@gmail.com)
+      // Using Web3Forms API (100% free, sends directly to aaditya.dakhore.work@gmail.com)
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
